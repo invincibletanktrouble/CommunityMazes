@@ -1035,75 +1035,70 @@ function drawSpawn(ctx, type, x, y, t = 0) {
   ctx.save();
   ctx.translate(x + 0.5, y + 0.5);
 
-  ctx.shadowColor = "rgba(0, 0, 0, 0.25)";
-  ctx.shadowBlur = 0.06;
-  ctx.shadowOffsetY = 0.03;
-
-  const blueFill = "#3b6fd4";
-  const blueDark = "#2a56b0";
+  const blueFill = "#3367d6";
+  const blueInner = "#2855b8";
 
   if (type === "tank") {
-    // Subtle blueprint angle + gentle scan when animated
-    const angle = t > 0 ? Math.sin(t * 2 + x * 1.3 + y) * 0.35 : -0.35;
+    // Original TT jaisa continuous 360° spin (har tank ka apna starting angle)
+    const startAngle = (x * 1.7 + y * 2.3) % (Math.PI * 2);
+    const angle = t > 0 ? startAngle + t * 1.15 : startAngle;
     ctx.rotate(angle);
 
-    // Clean TT blueprint tank body
     ctx.fillStyle = blueFill;
     ctx.strokeStyle = "#ffffff";
-    ctx.lineWidth = 0.055;
+    ctx.lineWidth = 0.035;
     ctx.lineJoin = "round";
 
-    // Hull
+    // Sleek rectangular hull (TT proportions)
     ctx.beginPath();
-    ctx.roundRect(-0.24, -0.2, 0.48, 0.4, 0.07);
+    ctx.roundRect(-0.19, -0.22, 0.38, 0.44, 0.04);
     ctx.fill();
     ctx.stroke();
 
-    // Barrel
+    // Long thin barrel
     ctx.fillStyle = blueFill;
     ctx.beginPath();
-    ctx.roundRect(-0.055, -0.38, 0.11, 0.28, 0.03);
+    ctx.roundRect(-0.045, -0.37, 0.09, 0.28, 0.02);
     ctx.fill();
     ctx.stroke();
 
-    // Turret circle
+    // Center turret ring
     ctx.beginPath();
-    ctx.arc(0, 0.01, 0.13, 0, Math.PI * 2);
-    ctx.fillStyle = blueDark;
+    ctx.arc(0, 0.01, 0.115, 0, Math.PI * 2);
+    ctx.fillStyle = blueInner;
     ctx.fill();
     ctx.stroke();
   } else {
-    // TT blueprint '?' crate (tilted diamond-square)
-    const pulse = t > 0 ? 1 + Math.sin(t * 3 + x + y) * 0.06 : 1;
-    ctx.scale(pulse, pulse);
-    ctx.rotate(Math.PI / 4);
+    // Crisp tilted TT '?' crate (halka gentle wobble)
+    const tilt = Math.PI / 4 + (t > 0 ? Math.sin(t * 2.4 + x + y) * 0.12 : 0);
+    ctx.rotate(tilt);
 
     ctx.fillStyle = blueFill;
     ctx.strokeStyle = "#ffffff";
-    ctx.lineWidth = 0.055;
+    ctx.lineWidth = 0.035;
     ctx.lineJoin = "round";
 
     ctx.beginPath();
-    ctx.roundRect(-0.2, -0.2, 0.4, 0.4, 0.04);
+    ctx.roundRect(-0.18, -0.18, 0.36, 0.36, 0.03);
     ctx.fill();
     ctx.stroke();
 
-    // Inner bevel line
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.45)";
-    ctx.lineWidth = 0.025;
-    ctx.strokeRect(-0.14, -0.14, 0.28, 0.28);
+    // Thin inner frame
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.5)";
+    ctx.lineWidth = 0.02;
+    ctx.strokeRect(-0.125, -0.125, 0.25, 0.25);
 
-    // Crisp '?' inside
-    ctx.rotate(-Math.PI / 4);
+    // Sharp '?'
     ctx.fillStyle = "#ffffff";
-    ctx.font = '800 0.28px "Arial Rounded MT Bold", Arial, sans-serif';
+    ctx.font = '800 0.24px "Arial Rounded MT Bold", Arial, sans-serif';
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillText("?", 0, 0.02);
+    ctx.fillText("?", 0, 0.015);
   }
 
   ctx.restore();
 }
+
 
 
 function renderMaze(canvas, mazeObj, t = 0) {
