@@ -26,8 +26,8 @@ const REPORTED_KEY = "tt_gallery_reported_ids";
 const THEME_KEY = "tt_gallery_theme";
 const LANG_KEY = "tt_gallery_lang";
 const LAST_IGN_KEY = "tt_gallery_last_ign";
-const LATEST_LIMIT = 4;
-const PAGE_SIZE = 12;
+const LATEST_LIMIT = 5;
+const PAGE_SIZE = 20;
 const MAX_BATCH_SIZE = 50;
 const CATEGORIES = ["2P", "4P", "6P", "8P", "Art / Fun"];
 
@@ -41,7 +41,7 @@ const LANG_OPTIONS = [
 
 const I18N = {
   en: {
-    siteTitle: "TankTrouble Maze Gallery",
+    siteTitle: "TankTrouble Community Mazes",
     statMazes: (n) => `${n} Maze${n === 1 ? "" : "s"}`,
     statLikes: (n) => `${n} Like${n === 1 ? "" : "s"}`,
     statCopies: (n) => `${n} Cop${n === 1 ? "y" : "ies"}`,
@@ -143,7 +143,7 @@ const I18N = {
     errNeedName: "Please enter a Map Name.",
     errMaxBatch: (n) => `Max ${n} mazes allowed per upload.`,
     justNow: "Just now",
-    footerBrand: "TankTrouble Community Maze Gallery",
+    footerBrand: "TankTrouble Community Mazes",
     footerExt: "Maze Import/Export by Invincible",
   },
   zh: {
