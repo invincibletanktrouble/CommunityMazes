@@ -1035,63 +1035,76 @@ function drawSpawn(ctx, type, x, y, t = 0) {
   ctx.save();
   ctx.translate(x + 0.5, y + 0.5);
 
-  ctx.shadowColor = "rgba(0, 0, 0, 0.28)";
-  ctx.shadowBlur = 0.08;
-  ctx.shadowOffsetY = 0.04;
+  ctx.shadowColor = "rgba(0, 0, 0, 0.25)";
+  ctx.shadowBlur = 0.06;
+  ctx.shadowOffsetY = 0.03;
+
+  const blueFill = "#3b6fd4";
+  const blueDark = "#2a56b0";
 
   if (type === "tank") {
-    // Treads
-    ctx.fillStyle = "#1d4ed8";
+    // Subtle blueprint angle + gentle scan when animated
+    const angle = t > 0 ? Math.sin(t * 2 + x * 1.3 + y) * 0.35 : -0.35;
+    ctx.rotate(angle);
+
+    // Clean TT blueprint tank body
+    ctx.fillStyle = blueFill;
     ctx.strokeStyle = "#ffffff";
-    ctx.lineWidth = 0.045;
-    ctx.fillRect(-0.26, -0.22, 0.12, 0.44);
-    ctx.strokeRect(-0.26, -0.22, 0.12, 0.44);
-    ctx.fillRect(0.14, -0.22, 0.12, 0.44);
-    ctx.strokeRect(0.14, -0.22, 0.12, 0.44);
+    ctx.lineWidth = 0.055;
+    ctx.lineJoin = "round";
 
-    // Body
-    ctx.fillStyle = "#2563eb";
-    ctx.fillRect(-0.16, -0.18, 0.32, 0.36);
-    ctx.strokeRect(-0.16, -0.18, 0.32, 0.36);
-
-    // Turret + Barrel (smooth scan when animated)
-    ctx.save();
-    if (t > 0) ctx.rotate(Math.sin(t * 2.2 + x * 1.7 + y) * 0.45);
-    ctx.fillStyle = "#3b82f6";
-    ctx.fillRect(-0.055, -0.36, 0.11, 0.28);
-    ctx.strokeRect(-0.055, -0.36, 0.11, 0.28);
-
+    // Hull
     ctx.beginPath();
-    ctx.arc(0, 0, 0.12, 0, Math.PI * 2);
-    ctx.fillStyle = "#60a5fa";
+    ctx.roundRect(-0.24, -0.2, 0.48, 0.4, 0.07);
     ctx.fill();
     ctx.stroke();
-    ctx.restore();
-  } else {
-    // 3D Crate (subtle pulse when animated)
-    const pulse = t > 0 ? 1 + Math.sin(t * 3.5 + x + y) * 0.07 : 1;
-    ctx.scale(pulse, pulse);
 
-    ctx.fillStyle = "#2563eb";
-    ctx.strokeStyle = "#ffffff";
-    ctx.lineWidth = 0.05;
-    ctx.fillRect(-0.2, -0.2, 0.4, 0.4);
-    ctx.strokeRect(-0.2, -0.2, 0.4, 0.4);
-
-    ctx.fillStyle = "#60a5fa";
-    ctx.fillRect(-0.12, -0.12, 0.24, 0.24);
-    ctx.strokeStyle = "#1e3a8a";
-    ctx.lineWidth = 0.035;
+    // Barrel
+    ctx.fillStyle = blueFill;
     ctx.beginPath();
-    ctx.moveTo(-0.12, -0.12);
-    ctx.lineTo(0.12, 0.12);
-    ctx.moveTo(0.12, -0.12);
-    ctx.lineTo(-0.12, 0.12);
+    ctx.roundRect(-0.055, -0.38, 0.11, 0.28, 0.03);
+    ctx.fill();
     ctx.stroke();
+
+    // Turret circle
+    ctx.beginPath();
+    ctx.arc(0, 0.01, 0.13, 0, Math.PI * 2);
+    ctx.fillStyle = blueDark;
+    ctx.fill();
+    ctx.stroke();
+  } else {
+    // TT blueprint '?' crate (tilted diamond-square)
+    const pulse = t > 0 ? 1 + Math.sin(t * 3 + x + y) * 0.06 : 1;
+    ctx.scale(pulse, pulse);
+    ctx.rotate(Math.PI / 4);
+
+    ctx.fillStyle = blueFill;
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 0.055;
+    ctx.lineJoin = "round";
+
+    ctx.beginPath();
+    ctx.roundRect(-0.2, -0.2, 0.4, 0.4, 0.04);
+    ctx.fill();
+    ctx.stroke();
+
+    // Inner bevel line
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.45)";
+    ctx.lineWidth = 0.025;
+    ctx.strokeRect(-0.14, -0.14, 0.28, 0.28);
+
+    // Crisp '?' inside
+    ctx.rotate(-Math.PI / 4);
+    ctx.fillStyle = "#ffffff";
+    ctx.font = '800 0.28px "Arial Rounded MT Bold", Arial, sans-serif';
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("?", 0, 0.02);
   }
 
   ctx.restore();
 }
+
 
 function renderMaze(canvas, mazeObj, t = 0) {
   const data = mazeObj?.data || mazeObj;
