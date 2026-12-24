@@ -1209,28 +1209,24 @@ function getMazeMetaInfo(parsedObj) {
   return `${data.tiles.length}×${data.tiles[0].length} • ${data.tankSpawns?.length || 0}T • ${data.crateSpawns?.length || 0}C`;
 }
 
-function buildSingleForumText(maze, parsedObj) {
+function buildSingleForumText(maze) {
   const link = getMazeDirectLink(maze.id);
-  const info = getMazeMetaInfo(parsedObj);
-  const typeLine = info ? `${maze.category} (${info})` : maze.category;
   return [
     `Map Name: ${maze.map_name}`,
     `Author: ${maze.author_name}`,
-    `Type: ${typeLine}`,
+    `Type: ${maze.category}`,
     `Link: ${link}`,
   ].join("\n");
 }
 
 function buildPackForumText(mazes) {
-  const author = mazes[0]?.author_name || "Community";
-  const lines = [`Added ${mazes.length} New Maps by ${author}:`];
+  const lines = [];
   mazes.forEach((m, i) => {
-    lines.push(`${i + 1}. ${m.map_name} [${m.category}] - ${getMazeDirectLink(m.id)}`);
+    lines.push(`${i + 1}. Map Name: ${m.map_name} | Author: ${m.author_name} | Type: ${m.category} | Link: ${getMazeDirectLink(m.id)}`);
   });
-  lines.push("");
-  lines.push(`View Pack: ${getPackDirectLink(mazes.map((m) => m.id))}`);
   return lines.join("\n");
 }
+
 
 function formatTimeAgo(dateStr) {
   if (!dateStr) return "";
