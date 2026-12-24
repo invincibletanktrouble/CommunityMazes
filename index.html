@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TankTrouble Community Maze Gallery</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>TankTrouble Maze Gallery</h1>
+      <p>Browse, like, and copy custom mazes directly into Maze Import/Export</p>
+    </div>
+    <div class="header-actions">
+      <a class="btn btn-ghost" href="https://github.com/invincibletanktrouble/TankTroubleMazeImportExport" target="_blank" rel="noopener">Get Extension</a>
+      <button id="openSubmitBtn" class="btn btn-primary">+ Submit Maze</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls">
+      <input id="searchInput" type="search" placeholder="Search by map name or player..." />
+      <select id="categoryFilter">
+        <option value="ALL">All Categories</option>
+        <option value="2P">2P</option>
+        <option value="4P">4P</option>
+        <option value="6P">6P</option>
+        <option value="8P">8P</option>
+        <option value="Art / Fun">Art / Fun</option>
+      </select>
+      <select id="sortSelect">
+        <option value="likes">Most Liked</option>
+        <option value="newest">Newest</option>
+      </select>
+    </section>
+
+    <div id="statusMsg" class="status-msg">Loading mazes...</div>
+    <section id="gallery" class="gallery"></section>
+  </main>
+
+  <!-- Submit Modal -->
+  <div id="submitModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Submit a Custom Maze</h2>
+        <button id="closeModalBtn" class="icon-btn" aria-label="Close">&times;</button>
+      </div>
+      <form id="submitForm">
+        <label>
+          TTMAZE1 Code
+          <textarea id="codeInput" rows="4" placeholder="Paste TTMAZE1:... code here (auto-fills map name & preview)" required></textarea>
+        </label>
+
+        <div class="preview-box">
+          <canvas id="previewCanvas" width="420" height="280"></canvas>
+          <span id="previewHint">Paste a valid TTMAZE1 code to see live preview</span>
+        </div>
+
+        <div class="row-2">
+          <label>
+            Map Name
+            <input id="mapNameInput" type="text" maxlength="40" placeholder="e.g. Omni-Man" required />
+          </label>
+          <label>
+            Your Name (IGN)
+            <input id="authorInput" type="text" maxlength="25" placeholder="e.g. Invincible" required />
+          </label>
+        </div>
+
+        <label>
+          Category
+          <select id="categoryInput" required>
+            <option value="2P">2P</option>
+            <option value="4P">4P</option>
+            <option value="6P">6P</option>
+            <option value="8P">8P</option>
+            <option value="Art / Fun">Art / Fun</option>
+          </select>
+        </label>
+
+        <div id="formError" class="form-error"></div>
+        <button id="submitBtn" type="submit" class="btn btn-primary full-width">Publish Maze</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
