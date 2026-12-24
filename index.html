@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,69 +9,146 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">
-      <h1>TankTrouble Maze Gallery</h1>
-      <p>Browse, like, and copy custom mazes directly into Maze Import/Export</p>
-    </div>
-    <div class="header-actions">
-      <a class="btn btn-ghost" href="https://github.com/invincibletanktrouble/TankTroubleMazeImportExport" target="_blank" rel="noopener">Get Extension</a>
-      <button id="openSubmitBtn" class="btn btn-primary">+ Submit Maze</button>
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="34" height="34">
+            <rect x="7" y="13" width="26" height="20" rx="4" fill="#3a96ec" stroke="#11477f" stroke-width="2.5"/>
+            <rect x="4" y="11" width="6" height="24" rx="2" fill="#2c343e" stroke="#11161d" stroke-width="2"/>
+            <rect x="30" y="11" width="6" height="24" rx="2" fill="#2c343e" stroke="#11161d" stroke-width="2"/>
+            <circle cx="20" cy="23" r="6" fill="#6cb4ff" stroke="#11477f" stroke-width="2"/>
+            <rect x="17.5" y="4" width="5" height="16" rx="2" fill="#9bc5ff" stroke="#11477f" stroke-width="2"/>
+          </svg>
+        </div>
+        <div>
+          <h1>TankTrouble Maze Gallery</h1>
+          <div class="brand-sub">
+            <span>Community Custom Maps</span>
+            <span class="dot">•</span>
+            <span id="statMazes">0 Mazes</span>
+            <span class="dot">•</span>
+            <span id="statLikes">0 Likes</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="themeToggleBtn" class="tt-btn tt-btn-grey" type="button" title="Toggle Dark / Light Theme">☀ Light</button>
+        <a class="tt-btn tt-btn-blue" href="https://github.com/invincibletanktrouble/TankTroubleMazeImportExport" target="_blank" rel="noopener">Get Extension</a>
+        <button id="openSubmitBtn" class="tt-btn tt-btn-green" type="button">+ Submit Maze</button>
+      </div>
     </div>
   </header>
 
   <main class="container">
-    <section class="controls">
-      <input id="searchInput" type="search" placeholder="Search by map name or player..." />
-      <select id="categoryFilter">
-        <option value="ALL">All Categories</option>
-        <option value="2P">2P</option>
-        <option value="4P">4P</option>
-        <option value="6P">6P</option>
-        <option value="8P">8P</option>
-        <option value="Art / Fun">Art / Fun</option>
-      </select>
-      <select id="sortSelect">
-        <option value="likes">Most Liked</option>
-        <option value="newest">Newest</option>
-      </select>
+    <!-- Admin Control Bar -->
+    <section id="adminBar" class="admin-bar hidden">
+      <div class="admin-bar-left">
+        <span class="admin-badge">ADMIN</span>
+        <span id="adminEmailLabel" class="admin-email"></span>
+      </div>
+      <div class="admin-bar-actions">
+        <button id="toggleReportsBtn" class="tt-btn tt-btn-amber tt-btn-sm" type="button">⚑ Reports (0)</button>
+        <button id="adminLogoutBtn" class="tt-btn tt-btn-red tt-btn-sm" type="button">Logout</button>
+      </div>
     </section>
 
-    <div id="statusMsg" class="status-msg">Loading mazes...</div>
-    <section id="gallery" class="gallery"></section>
+    <!-- Admin Reported Mazes Queue -->
+    <section id="reportsSection" class="section-box reports-box hidden">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="report-badge">MODERATION</span>
+          <h2>Reported Mazes</h2>
+          <span id="reportsCount" class="count-pill">0</span>
+        </div>
+        <button id="refreshReportsBtn" class="tt-btn tt-btn-grey tt-btn-sm" type="button">Refresh</button>
+      </div>
+      <div id="reportsList" class="reports-list"></div>
+    </section>
+
+    <!-- Latest Mazes Showcase -->
+    <section id="latestSection" class="section-box latest-box hidden">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="live-badge">NEW</span>
+          <h2>Latest Mazes</h2>
+        </div>
+        <button id="viewAllLatestBtn" class="tt-btn tt-btn-grey tt-btn-sm" type="button">View All Newest ↓</button>
+      </div>
+      <div id="latestGrid" class="latest-grid"></div>
+    </section>
+
+    <!-- All Community Mazes -->
+    <section id="gallerySection" class="section-box">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <h2>Community Mazes</h2>
+          <span id="resultsCount" class="count-pill">0</span>
+        </div>
+        <select id="sortSelect" class="tt-select sort-select" aria-label="Sort mazes">
+          <option value="likes">Most Liked</option>
+          <option value="newest">Newest First</option>
+        </select>
+      </div>
+
+      <div class="toolbar">
+        <input id="searchInput" class="tt-input" type="search" placeholder="Search by map name or player..." />
+        <div id="categoryPills" class="pill-group" role="tablist" aria-label="Filter by category">
+          <button class="tt-pill active" data-cat="ALL" type="button">All</button>
+          <button class="tt-pill" data-cat="2P" type="button">2P</button>
+          <button class="tt-pill" data-cat="4P" type="button">4P</button>
+          <button class="tt-pill" data-cat="6P" type="button">6P</button>
+          <button class="tt-pill" data-cat="8P" type="button">8P</button>
+          <button class="tt-pill" data-cat="Art / Fun" type="button">Art / Fun</button>
+        </div>
+      </div>
+
+      <div id="statusMsg" class="status-msg">Loading mazes...</div>
+      <div id="gallery" class="gallery"></div>
+    </section>
   </main>
 
-  <!-- Submit Modal -->
-  <div id="submitModal" class="modal hidden">
+  <footer class="footer">
+    <span>TankTrouble Community Maze Gallery</span>
+    <span>•</span>
+    <a href="https://github.com/invincibletanktrouble/TankTroubleMazeImportExport" target="_blank" rel="noopener">Maze Import/Export by Invincible</a>
+    <span>•</span>
+    <button id="adminEntryBtn" class="footer-link-btn" type="button">Admin Login</button>
+  </footer>
+
+  <!-- Submit Maze Modal -->
+  <div id="submitModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-card">
       <div class="modal-header">
-        <h2>Submit a Custom Maze</h2>
-        <button id="closeModalBtn" class="icon-btn" aria-label="Close">&times;</button>
+        <h2 id="modalTitle">Submit a Custom Maze</h2>
+        <button id="closeModalBtn" class="tt-btn tt-btn-red tt-close-btn" type="button" aria-label="Close">✕</button>
       </div>
-      <form id="submitForm">
+
+      <form id="submitForm" class="modal-body">
         <label>
-          TTMAZE1 Code
-          <textarea id="codeInput" rows="4" placeholder="Paste TTMAZE1:... code here (auto-fills map name & preview)" required></textarea>
+          TTMAZE1 Share Code
+          <textarea id="codeInput" class="tt-textarea" rows="4" placeholder="Paste TTMAZE1:... code from the extension (auto-fills name & preview)" required></textarea>
         </label>
 
-        <div class="preview-box">
-          <canvas id="previewCanvas" width="420" height="280"></canvas>
+        <div class="preview-tray">
+          <canvas id="previewCanvas" width="640" height="400"></canvas>
           <span id="previewHint">Paste a valid TTMAZE1 code to see live preview</span>
         </div>
 
         <div class="row-2">
           <label>
             Map Name
-            <input id="mapNameInput" type="text" maxlength="40" placeholder="e.g. Omni-Man" required />
+            <input id="mapNameInput" class="tt-input" type="text" maxlength="40" placeholder="e.g. Omni-Man" required />
           </label>
           <label>
             Your Name (IGN)
-            <input id="authorInput" type="text" maxlength="25" placeholder="e.g. Invincible" required />
+            <input id="authorInput" class="tt-input" type="text" maxlength="25" placeholder="e.g. Invincible" required />
           </label>
         </div>
 
         <label>
           Category
-          <select id="categoryInput" required>
+          <select id="categoryInput" class="tt-select" required>
             <option value="2P">2P</option>
             <option value="4P">4P</option>
             <option value="6P">6P</option>
@@ -81,7 +158,100 @@
         </label>
 
         <div id="formError" class="form-error"></div>
-        <button id="submitBtn" type="submit" class="btn btn-primary full-width">Publish Maze</button>
+        <button id="submitBtn" type="submit" class="tt-btn tt-btn-green full-width">Publish Maze</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Maze Detail / Share Confirmation Modal -->
+  <div id="shareModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="shareTitle">Share Maze</h2>
+        <button id="closeShareBtn" class="tt-btn tt-btn-red tt-close-btn" type="button" aria-label="Close">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div id="shareSuccessBanner" class="success-banner hidden">
+          Maze published! Copy the post below and paste it in the TankTrouble forum thread to share & confirm.
+        </div>
+
+        <div class="preview-tray">
+          <canvas id="shareCanvas" width="640" height="400"></canvas>
+          <div id="shareMeta" class="share-meta"></div>
+        </div>
+
+        <label>
+          Forum Thread Post (Ready to paste)
+          <textarea id="shareThreadText" class="tt-textarea share-textarea" rows="4" readonly></textarea>
+        </label>
+
+        <div class="share-btn-grid">
+          <button id="copyThreadPostBtn" class="tt-btn tt-btn-green" type="button">Copy for Thread</button>
+          <button id="copyDirectLinkBtn" class="tt-btn tt-btn-blue" type="button">Copy Link Only</button>
+        </div>
+
+        <div class="share-secondary-row">
+          <button id="shareLikeBtn" class="tt-btn tt-btn-grey tt-btn-sm tt-btn-like" type="button">♥ 0</button>
+          <button id="shareCopyCodeBtn" class="tt-btn tt-btn-blue tt-btn-sm btn-grow" type="button">Copy TTMAZE1 Code</button>
+          <button id="shareJsonBtn" class="tt-btn tt-btn-grey tt-btn-sm" type="button">.JSON</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Report Maze Modal -->
+  <div id="reportModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="reportTitle">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h2 id="reportTitle">Report Maze</h2>
+        <button id="closeReportBtn" class="tt-btn tt-btn-red tt-close-btn" type="button" aria-label="Close">✕</button>
+      </div>
+
+      <form id="reportForm" class="modal-body">
+        <div class="report-target">Reporting: <strong id="reportMazeName"></strong></div>
+
+        <label>
+          Reason
+          <select id="reportReason" class="tt-select" required>
+            <option value="Inappropriate / NSFW design">Inappropriate / NSFW design</option>
+            <option value="Offensive map or player name">Offensive map or player name</option>
+            <option value="Spam / duplicate / troll map">Spam / duplicate / troll map</option>
+            <option value="Broken / unplayable maze">Broken / unplayable maze</option>
+            <option value="Other">Other</option>
+          </select>
+        </label>
+
+        <label>
+          Extra details (optional)
+          <input id="reportNote" class="tt-input" type="text" maxlength="160" placeholder="Short note for admin..." />
+        </label>
+
+        <div id="reportError" class="form-error"></div>
+        <button id="reportSubmitBtn" type="submit" class="tt-btn tt-btn-red full-width">Submit Report</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Login Modal -->
+  <div id="adminModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h2 id="adminTitle">Admin Login</h2>
+        <button id="closeAdminBtn" class="tt-btn tt-btn-red tt-close-btn" type="button" aria-label="Close">✕</button>
+      </div>
+
+      <form id="adminForm" class="modal-body">
+        <label>
+          Admin Email
+          <input id="adminEmail" class="tt-input" type="email" autocomplete="username" placeholder="admin@example.com" required />
+        </label>
+        <label>
+          Password
+          <input id="adminPassword" class="tt-input" type="password" autocomplete="current-password" placeholder="••••••••" required />
+        </label>
+        <div id="adminError" class="form-error"></div>
+        <button id="adminSubmitBtn" type="submit" class="tt-btn tt-btn-blue full-width">Sign In</button>
       </form>
     </div>
   </div>
