@@ -26,6 +26,7 @@ const THEME_KEY = "tt_gallery_theme";
 const LANG_KEY = "tt_gallery_lang";
 const LAST_IGN_KEY = "tt_gallery_last_ign";
 const LATEST_LIMIT = 5;
+const LATEST_MIN_TOTAL = 6;
 const PAGE_SIZE = 20;
 const MAX_BATCH_SIZE = 50;
 const CATEGORIES = ["2P", "4P", "6P", "8P", "Art / Fun"];
@@ -528,9 +529,161 @@ let reportsVisible = false;
 let pendingReportMaze = null;
 let pendingEntries = [];
 let duplicatePreviewMaze = null;
-let detailState = null; // { mazes: [], justPublished: boolean, parsedSingle: object|null }
+let detailState = null;
 let isPublishing = false;
 let statValues = { mazes: 0, likes: 0, copies: 0 };
+
+// === STYLED CONFIRM DIALOG (AUTO-INJECTED CSS, DARK & LIGHT SUPPORT) ===
+function ensureConfirmDialogStyles() {
+  if (document.getElementById("cm-confirm-styles")) return;
+  const st = document.createElement("style");
+  st.id = "cm-confirm-styles";
+  st.textContent = `
+    .cm-confirm-backdrop {
+      position: fixed; inset: 0; z-index: 10050;
+      background: rgba(8, 12, 20, 0.72);
+      backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 16px;
+      animation: cmFadeIn 0.14s ease;
+    }
+    .cm-confirm-box {
+      width: min(410px, 100%);
+      background: #1b2230;
+      border: 2px solid #354158;
+      border-radius: 13px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      color: #edf1f7;
+      font-family: inherit;
+    }
+    html[data-theme="light"] .cm-confirm-box {
+      background: #ffffff;
+      border-color: #c5cedb;
+      color: #1d242e;
+    }
+    .cm-confirm-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 13px 16px;
+      background: #232c3d;
+      border-bottom: 1px solid #354158;
+      font-weight: 800; font-size: 15px;
+    }
+    html[data-theme="light"] .cm-confirm-head {
+      background: #f2f5f9;
+      border-bottom-color: #d6dde8;
+    }
+    .cm-confirm-close {
+      background: transparent; border: none; color: inherit;
+      font-size: 18px; line-height: 1; cursor: pointer; opacity: 0.7;
+      padding: 2px 6px; border-radius: 6px;
+    }
+    .cm-confirm-close:hover { opacity: 1; background: rgba(128,128,128,0.18); }
+    .cm-confirm-body {
+      padding: 16px; font-size: 13.5px; line-height: 1.55;
+      color: #c7d0df;
+    }
+    html[data-theme="light"] .cm-confirm-body { color: #4a5565; }
+    .cm-confirm-actions {
+      display: flex; justify-content: flex-end; gap: 8px;
+      padding: 0 16px 16px;
+    }
+    .cm-confirm-btn {
+      border-radius: 8px; padding: 8px 15px;
+      font-weight: 800; font-size: 13px; cursor: pointer;
+      border: 2px solid transparent; transition: filter 0.12s ease, transform 0.08s ease;
+    }
+    .cm-confirm-btn:hover { filter: brightness(1.08); }
+    .cm-confirm-btn:active { transform: translateY(1px); }
+    .cm-confirm-cancel {
+      background: #2c3547; border-color: #424f68; color: #e5ebf5;
+    }
+    html[data-theme="light"] .cm-confirm-cancel {
+      background: #eef1f6; border-color: #c5cedb; color: #2b323b;
+    }
+    .cm-confirm-danger {
+      background: linear-gradient(180deg, #f45151 0%, #d32f2f 100%);
+      border-color: #a81d1d; color: #ffffff;
+      box-shadow: 0 2px 0 #8a1616;
+    }
+    .cm-confirm-primary {
+      background: linear-gradient(180deg, #3a96ec 0%, #1c72c9 100%);
+      border-color: #155aa1; color: #ffffff;
+      box-shadow: 0 2px 0 #11477f;
+    }
+    @keyframes cmFadeIn { from { opacity: 0; } to { opacity: 1; } }
+  `;
+  document.head.appendChild(st);
+}
+
+function showConfirmDialog({ title, message, confirmText = "Confirm", cancelText = "Cancel", danger = false }) {
+  ensureConfirmDialogStyles();
+  return new Promise((resolve) => {
+    const backdrop = document.createElement("div");
+    backdrop.className = "cm-confirm-backdrop";
+
+    const box = document.createElement("div");
+    box.className = "cm-confirm-box";
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
+
+    const head = document.createElement("div");
+    head.className = "cm-confirm-head";
+    const titleSpan = document.createElement("span");
+    titleSpan.textContent = title;
+    const closeX = document.createElement("button");
+    closeX.type = "button";
+    closeX.className = "cm-confirm-close";
+    closeX.textContent = "×";
+    head.append(titleSpan, closeX);
+
+    const body = document.createElement("div");
+    body.className = "cm-confirm-body";
+    body.textContent = message;
+
+    const actions = document.createElement("div");
+    actions.className = "cm-confirm-actions";
+
+    const cancelBtn = document.createElement("button");
+    cancelBtn.type = "button";
+    cancelBtn.className = "cm-confirm-btn cm-confirm-cancel";
+    cancelBtn.textContent = cancelText;
+
+    const okBtn = document.createElement("button");
+    okBtn.type = "button";
+    okBtn.className = `cm-confirm-btn ${danger ? "cm-confirm-danger" : "cm-confirm-primary"}`;
+    okBtn.textContent = confirmText;
+
+    actions.append(cancelBtn, okBtn);
+    box.append(head, body, actions);
+    backdrop.appendChild(box);
+
+    let settled = false;
+    const done = (val) => {
+      if (settled) return;
+      settled = true;
+      document.removeEventListener("keydown", onKey, true);
+      backdrop.remove();
+      resolve(val);
+    };
+    const onKey = (e) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        done(false);
+      }
+    };
+
+    closeX.addEventListener("click", () => done(false));
+    cancelBtn.addEventListener("click", () => done(false));
+    okBtn.addEventListener("click", () => done(true));
+    backdrop.addEventListener("click", (e) => { if (e.target === backdrop) done(false); });
+
+    document.addEventListener("keydown", onKey, true);
+    document.body.appendChild(backdrop);
+    okBtn.focus();
+  });
+}
 
 // === THEME & LANGUAGE CONTROLS ===
 const themeToggleBtn = document.getElementById("themeToggleBtn");
@@ -845,7 +998,7 @@ function parseBulkMazeInput(rawText, fallbackName = "Untitled") {
   return { items, skipped };
 }
 
-// === EXACT TANKTROUBLE CANVAS RENDERER ===
+// === EXACT TANKTROUBLE CANVAS RENDERER (CRISP VECTOR TANKS, CRATES & ANIMATION) ===
 function mapChannels(colourId, fn) {
   const base = TT_COLOURS[(colourId || 1) - 1] ?? TT_COLOURS[0];
   const r = Math.min(255, Math.max(0, Math.round(fn((base >> 16) & 255))));
@@ -878,25 +1031,69 @@ function hasLeftWall(tiles, x, y) {
   return cur !== left || (cur && tiles[x]?.[y]?.[2] === 1);
 }
 
-function drawSpawn(ctx, type, x, y) {
+function drawSpawn(ctx, type, x, y, t = 0) {
   ctx.save();
   ctx.translate(x + 0.5, y + 0.5);
+
+  ctx.shadowColor = "rgba(0, 0, 0, 0.28)";
+  ctx.shadowBlur = 0.08;
+  ctx.shadowOffsetY = 0.04;
+
   if (type === "tank") {
-    ctx.fillStyle = "#2563eb";
-    ctx.fillRect(-0.22, -0.18, 0.44, 0.36);
-    ctx.fillStyle = "#93c5fd";
-    ctx.fillRect(-0.04, -0.32, 0.08, 0.24);
-  } else {
-    ctx.fillStyle = "#2563eb";
-    ctx.fillRect(-0.18, -0.18, 0.36, 0.36);
+    // Treads
+    ctx.fillStyle = "#1d4ed8";
     ctx.strokeStyle = "#ffffff";
-    ctx.lineWidth = 0.04;
-    ctx.strokeRect(-0.14, -0.14, 0.28, 0.28);
+    ctx.lineWidth = 0.045;
+    ctx.fillRect(-0.26, -0.22, 0.12, 0.44);
+    ctx.strokeRect(-0.26, -0.22, 0.12, 0.44);
+    ctx.fillRect(0.14, -0.22, 0.12, 0.44);
+    ctx.strokeRect(0.14, -0.22, 0.12, 0.44);
+
+    // Body
+    ctx.fillStyle = "#2563eb";
+    ctx.fillRect(-0.16, -0.18, 0.32, 0.36);
+    ctx.strokeRect(-0.16, -0.18, 0.32, 0.36);
+
+    // Turret + Barrel (smooth scan when animated)
+    ctx.save();
+    if (t > 0) ctx.rotate(Math.sin(t * 2.2 + x * 1.7 + y) * 0.45);
+    ctx.fillStyle = "#3b82f6";
+    ctx.fillRect(-0.055, -0.36, 0.11, 0.28);
+    ctx.strokeRect(-0.055, -0.36, 0.11, 0.28);
+
+    ctx.beginPath();
+    ctx.arc(0, 0, 0.12, 0, Math.PI * 2);
+    ctx.fillStyle = "#60a5fa";
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+  } else {
+    // 3D Crate (subtle pulse when animated)
+    const pulse = t > 0 ? 1 + Math.sin(t * 3.5 + x + y) * 0.07 : 1;
+    ctx.scale(pulse, pulse);
+
+    ctx.fillStyle = "#2563eb";
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 0.05;
+    ctx.fillRect(-0.2, -0.2, 0.4, 0.4);
+    ctx.strokeRect(-0.2, -0.2, 0.4, 0.4);
+
+    ctx.fillStyle = "#60a5fa";
+    ctx.fillRect(-0.12, -0.12, 0.24, 0.24);
+    ctx.strokeStyle = "#1e3a8a";
+    ctx.lineWidth = 0.035;
+    ctx.beginPath();
+    ctx.moveTo(-0.12, -0.12);
+    ctx.lineTo(0.12, 0.12);
+    ctx.moveTo(0.12, -0.12);
+    ctx.lineTo(-0.12, 0.12);
+    ctx.stroke();
   }
+
   ctx.restore();
 }
 
-function renderMaze(canvas, mazeObj) {
+function renderMaze(canvas, mazeObj, t = 0) {
   const data = mazeObj?.data || mazeObj;
   const tiles = data?.tiles;
   if (!Array.isArray(tiles) || !tiles.length || !Array.isArray(tiles[0])) return;
@@ -927,12 +1124,12 @@ function renderMaze(canvas, mazeObj) {
 
   if (Array.isArray(data.tankSpawns)) {
     for (const sp of data.tankSpawns) {
-      if (typeof sp?.x === "number" && typeof sp?.y === "number") drawSpawn(ctx, "tank", sp.x, sp.y);
+      if (typeof sp?.x === "number" && typeof sp?.y === "number") drawSpawn(ctx, "tank", sp.x, sp.y, t);
     }
   }
   if (Array.isArray(data.crateSpawns)) {
     for (const sp of data.crateSpawns) {
-      if (typeof sp?.x === "number" && typeof sp?.y === "number") drawSpawn(ctx, "crate", sp.x, sp.y);
+      if (typeof sp?.x === "number" && typeof sp?.y === "number") drawSpawn(ctx, "crate", sp.x, sp.y, t);
     }
   }
 
@@ -953,6 +1150,53 @@ function renderMaze(canvas, mazeObj) {
   }
 
   ctx.setTransform(1, 0, 0, 1, 0, 0);
+}
+
+function stopMazeAnimation(canvas) {
+  if (canvas && typeof canvas._ttAnimCleanup === "function") {
+    canvas._ttAnimCleanup();
+    canvas._ttAnimCleanup = null;
+  }
+}
+
+function attachMazeAnimation(canvas, mazeObj, alwaysOn = false, hoverTarget = null) {
+  stopMazeAnimation(canvas);
+  if (!canvas || !mazeObj) return;
+
+  let rafId = null;
+  const start = () => {
+    if (rafId) return;
+    const loop = (now) => {
+      if (!canvas.isConnected) {
+        rafId = null;
+        return;
+      }
+      renderMaze(canvas, mazeObj, now * 0.001);
+      rafId = requestAnimationFrame(loop);
+    };
+    rafId = requestAnimationFrame(loop);
+  };
+  const stop = (resetFrame = true) => {
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = null;
+    if (resetFrame && canvas.isConnected) renderMaze(canvas, mazeObj, 0);
+  };
+
+  if (alwaysOn) {
+    start();
+    canvas._ttAnimCleanup = () => stop(false);
+  } else {
+    const target = hoverTarget || canvas;
+    const onEnter = () => start();
+    const onLeave = () => stop(true);
+    target.addEventListener("mouseenter", onEnter);
+    target.addEventListener("mouseleave", onLeave);
+    canvas._ttAnimCleanup = () => {
+      target.removeEventListener("mouseenter", onEnter);
+      target.removeEventListener("mouseleave", onLeave);
+      stop(false);
+    };
+  }
 }
 
 // === BRANDED PNG CARD EXPORT ===
@@ -994,7 +1238,7 @@ function downloadBrandedPng(maze, parsedObj) {
   const mazeCanvas = document.createElement("canvas");
   mazeCanvas.width = mazeW;
   mazeCanvas.height = mazeH;
-  renderMaze(mazeCanvas, data);
+  renderMaze(mazeCanvas, data, 0);
 
   const out = document.createElement("canvas");
   out.width = outW;
@@ -1227,7 +1471,6 @@ function buildPackForumText(mazes) {
   return lines.join("\n");
 }
 
-
 function formatTimeAgo(dateStr) {
   if (!dateStr) return "";
   const diffSec = Math.max(0, Math.floor((Date.now() - new Date(dateStr).getTime()) / 1000));
@@ -1349,6 +1592,7 @@ function setAuthorFilter(authorName) {
   activeAuthor = (authorName || "").trim();
   currentPage = 1;
   if (detailState) {
+    stopMazeAnimation(detailCanvas);
     detailState = null;
     document.getElementById("mazeDetailView").classList.add("hidden");
     document.getElementById("gallerySection").classList.remove("hidden");
@@ -1417,6 +1661,7 @@ function openMazePage(mazes, { justPublished = false, pushHistory = true } = {})
 
 function closeMazePage({ pushHistory = true } = {}) {
   if (!detailState) return;
+  stopMazeAnimation(detailCanvas);
   detailState = null;
   mazeDetailView.classList.add("hidden");
   gallerySectionEl.classList.remove("hidden");
@@ -1461,6 +1706,7 @@ function renderDetailPage() {
     detailSingleWrap.classList.remove("hidden");
     detailPackWrap.classList.add("hidden");
 
+    stopMazeAnimation(detailCanvas);
     const ctx = detailCanvas.getContext("2d");
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, detailCanvas.width, detailCanvas.height);
@@ -1468,7 +1714,8 @@ function renderDetailPage() {
     let parsed = null;
     try {
       parsed = parseMazeCode(maze.code).parsed;
-      renderMaze(detailCanvas, parsed);
+      renderMaze(detailCanvas, parsed, 0);
+      attachMazeAnimation(detailCanvas, parsed, true);
     } catch {
       ctx.fillStyle = "#98a2b8";
       ctx.font = "bold 24px sans-serif";
@@ -1505,16 +1752,16 @@ function renderDetailPage() {
     detailFlagBtn.classList.toggle("reported", reported);
     detailAdminDelBtn.classList.toggle("hidden", !adminSession);
 
-    // Forum post box SIRF publish karne ke baad dikhega
     if (justPublished) {
       detailPublishBanner.textContent = t("shareBannerOne");
       detailThreadText.rows = 4;
-      detailThreadText.value = buildSingleForumText(maze, parsed);
+      detailThreadText.value = buildSingleForumText(maze);
       detailPublishBox.classList.remove("hidden");
     } else {
       detailPublishBox.classList.add("hidden");
     }
   } else {
+    stopMazeAnimation(detailCanvas);
     document.title = `${t("sharePackTitle", mazes.length)} — ${t("siteTitle")}`;
     detailSingleWrap.classList.add("hidden");
     detailPackWrap.classList.remove("hidden");
@@ -1640,14 +1887,33 @@ window.addEventListener("popstate", () => {
 // === ADMIN ACTIONS ===
 async function deleteMazeAsAdmin(maze) {
   if (!adminSession) return false;
-  if (!confirm(`Delete "${maze.map_name}" by ${maze.author_name}? This cannot be undone.`)) return false;
+  const ok = await showConfirmDialog({
+    title: t("deleteMaze"),
+    message: `Permanently delete "${maze.map_name}" by ${maze.author_name}? This cannot be undone.`,
+    confirmText: t("deleteMaze"),
+    danger: true,
+  });
+  if (!ok) return false;
 
-  const { error } = await db.from("mazes").delete().eq("id", maze.id);
+  const { data, error } = await db
+    .from("mazes")
+    .delete()
+    .eq("id", maze.id)
+    .select("id");
+
   if (error) {
-    showToast("Delete failed: check Admin RLS policy", true);
+    showToast("Delete failed: " + error.message, true);
     console.error(error);
     return false;
   }
+  if (!data || data.length === 0) {
+    showToast("Delete blocked! Update Admin DELETE RLS policy in Supabase.", true);
+    return false;
+  }
+
+  allMazes = allMazes.filter((m) => m.id !== maze.id);
+  rebuildExistingHashMap();
+  updateHeaderStats();
   showToast(`Deleted "${maze.map_name}"`);
   await loadMazes();
   await loadReports();
@@ -1736,7 +2002,7 @@ function renderReportsSection() {
     canvas.width = 320;
     canvas.height = 200;
     thumb.appendChild(canvas);
-    try { renderMaze(canvas, parseMazeCode(maze.code).parsed); } catch {}
+    try { renderMaze(canvas, parseMazeCode(maze.code).parsed, 0); } catch {}
 
     const info = document.createElement("div");
     info.className = "report-info";
@@ -1837,7 +2103,8 @@ function buildMazeCard(maze, { showTime = false, index = 0 } = {}) {
   let sizeInfo = "";
   try {
     parsedMaze = parseMazeCode(maze.code).parsed;
-    renderMaze(canvas, parsedMaze);
+    renderMaze(canvas, parsedMaze, 0);
+    attachMazeAnimation(canvas, parsedMaze, false, card);
     sizeInfo = getMazeMetaInfo(parsedMaze);
   } catch {
     const ctx = canvas.getContext("2d");
@@ -2069,7 +2336,7 @@ function renderLatestSection() {
   const latestGrid = document.getElementById("latestGrid");
   const q = document.getElementById("searchInput").value.trim();
 
-  if (detailState || allMazes.length === 0 || q || activeCategory !== "ALL" || activeAuthor) {
+  if (detailState || allMazes.length < LATEST_MIN_TOTAL || q || activeCategory !== "ALL" || activeAuthor) {
     latestSectionEl.classList.add("hidden");
     return;
   }
@@ -2258,7 +2525,6 @@ function resetSubmitModal() {
 function renderSubmitState(skipped = 0, dupCount = 0) {
   const count = pendingEntries.length;
 
-  // Input aane se pehle koi extra details / empty form nahi dikhega
   if (count === 0) {
     detectedBar.classList.add("hidden");
     singleFields.classList.add("hidden");
@@ -2279,7 +2545,7 @@ function renderSubmitState(skipped = 0, dupCount = 0) {
     const entry = pendingEntries[0];
     singleFields.classList.remove("hidden");
     bulkFields.classList.add("hidden");
-    renderMaze(previewCanvas, entry.data);
+    renderMaze(previewCanvas, entry.data, 0);
     previewHint.textContent = t("validMaze", getMazeMetaInfo(entry.data));
     mapNameInput.value = entry.name.slice(0, 40);
     categoryInput.value = entry.category;
@@ -2307,7 +2573,7 @@ function renderSubmitState(skipped = 0, dupCount = 0) {
     const cv = document.createElement("canvas");
     cv.width = 280;
     cv.height = 175;
-    renderMaze(cv, entry.data);
+    renderMaze(cv, entry.data, 0);
 
     const nm = document.createElement("input");
     nm.type = "text";
