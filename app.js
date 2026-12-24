@@ -1,6 +1,6 @@
 // === 1. CONFIG ===
 const SUPABASE_URL = "https://wofiryhopyfcupdkwyec.supabase.co";
-const SUPABASE_ANON_KEY = "YAHAN_APNI_PUBLISHABLE_YA_ANON_KEY_PASTE_KARO";
+const SUPABASE_ANON_KEY = "sb_publishable_iA3GdEtzS0JwqHzyz_MW0A_hWyUCR4L";
 // Optional: Apne TankTrouble forum thread ka link yahan daalo to "Copy & Open Forum Thread" button dikhega
 const FORUM_THREAD_URL = "";
 
