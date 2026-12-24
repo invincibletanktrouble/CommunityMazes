@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TankTrouble Community Maze Gallery</title>
-  <link rel="stylesheet" href="./style.css?v=5" />
+  <title>TankTrouble Community Mazes</title>
+  <link rel="icon" type="image/png" href="./icon.png" />
+  <link rel="stylesheet" href="./style.css?v=6" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
@@ -17,17 +18,11 @@
     <div class="topbar-accent" aria-hidden="true"></div>
     <div class="topbar-inner">
       <div class="brand">
-        <div class="brand-logo" aria-hidden="true">
-          <svg viewBox="0 0 40 40" width="30" height="30">
-            <rect x="4" y="11" width="6" height="24" rx="2" fill="#2c343e" stroke="#11161d" stroke-width="2"/>
-            <rect x="30" y="11" width="6" height="24" rx="2" fill="#2c343e" stroke="#11161d" stroke-width="2"/>
-            <rect x="8" y="13" width="24" height="20" rx="4" fill="#3a96ec" stroke="#11477f" stroke-width="2.2"/>
-            <circle cx="20" cy="23" r="5.5" fill="#6cb4ff" stroke="#11477f" stroke-width="2"/>
-            <rect x="17.5" y="4" width="5" height="15" rx="2" fill="#9bc5ff" stroke="#11477f" stroke-width="2"/>
-          </svg>
+        <div class="brand-logo">
+          <img src="./icon.png" alt="TankTrouble Community Mazes" />
         </div>
         <div>
-          <h1 id="navTitle">TankTrouble Maze Gallery</h1>
+          <h1 id="navTitle">TankTrouble Community Mazes</h1>
           <div class="brand-sub">
             <span id="statMazes">0 Mazes</span>
             <span class="dot">•</span>
@@ -127,7 +122,7 @@
   </main>
 
   <footer class="footer">
-    <span id="footerBrand">TankTrouble Community Maze Gallery</span>
+    <span id="footerBrand">TankTrouble Community Mazes</span>
     <span>•</span>
     <a id="footerExtLink" href="https://github.com/invincibletanktrouble/TankTroubleMazeImportExport" target="_blank" rel="noopener">Maze Import/Export by Invincible</a>
     <span>•</span>
@@ -321,6 +316,6 @@
 
   <div id="confettiLayer" class="confetti-layer" aria-hidden="true"></div>
   <div id="toast" class="toast hidden"></div>
-  <script src="./app.js?v=5"></script>
+  <script src="./app.js?v=6"></script>
 </body>
 </html>
