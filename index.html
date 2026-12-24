@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TankTrouble Community Mazes</title>
   <link rel="icon" type="image/png" href="./icon.png" />
-  <link rel="stylesheet" href="./style.css?v=6" />
+  <link rel="stylesheet" href="./style.css?v=7" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
@@ -17,7 +17,7 @@
   <header class="topbar">
     <div class="topbar-accent" aria-hidden="true"></div>
     <div class="topbar-inner">
-      <div class="brand">
+      <div class="brand" id="brandHomeBtn" role="button" tabindex="0">
         <div class="brand-logo">
           <img src="./icon.png" alt="TankTrouble Community Mazes" />
         </div>
@@ -39,6 +39,7 @@
           <div id="langMenu" class="lang-menu hidden" role="menu"></div>
         </div>
         <button id="themeToggleBtn" class="tt-btn tt-btn-grey tt-btn-sm" type="button">☀ Light</button>
+        <a id="forumNavBtn" class="tt-btn tt-btn-amber tt-btn-sm tt-shine" href="https://tanktrouble.com/forum?threadId=476402&id=1225254" target="_blank" rel="noopener">Forum Thread ↗</a>
         <a id="getExtBtn" class="tt-btn tt-btn-blue tt-btn-sm tt-shine" href="https://github.com/invincibletanktrouble/TankTroubleMazeImportExport" target="_blank" rel="noopener">Get Extension</a>
         <button id="openSubmitBtn" class="tt-btn tt-btn-green tt-btn-sm tt-shine" type="button">+ Submit Maze</button>
       </div>
@@ -53,7 +54,7 @@
         <span id="adminEmailLabel" class="admin-email"></span>
       </div>
       <div class="admin-bar-actions">
-        <button id="toggleReportsBtn" class="tt-btn tt-btn-amber tt-btn-sm" type="button">⚑ Reports (0)</button>
+        <button id="toggleReportsBtn" class="tt-btn tt-btn-amber tt-btn-sm" type="button">⚑ (0)</button>
         <button id="adminLogoutBtn" class="tt-btn tt-btn-red tt-btn-sm" type="button">Logout</button>
       </div>
     </section>
@@ -69,6 +70,74 @@
         <button id="refreshReportsBtn" class="tt-btn tt-btn-grey tt-btn-sm" type="button">Refresh</button>
       </div>
       <div id="reportsList" class="reports-list"></div>
+    </section>
+
+    <!-- DEDICATED MAZE / PACK PAGE -->
+    <section id="mazeDetailView" class="section-box detail-page hidden">
+      <div class="detail-topbar">
+        <button id="backToGalleryBtn" class="tt-btn tt-btn-grey tt-btn-sm" type="button">← Back to Gallery</button>
+        <div class="detail-topbar-actions">
+          <button id="detailCopyLinkBtn" class="tt-btn tt-btn-grey tt-btn-sm" type="button">🔗 Copy Link</button>
+          <a id="detailThreadLink" class="tt-btn tt-btn-amber tt-btn-sm tt-shine" href="https://tanktrouble.com/forum?threadId=476402&id=1225254" target="_blank" rel="noopener">Go to Thread ↗</a>
+        </div>
+      </div>
+
+      <!-- Publish Confirmation Box (SIRF naya map publish karne ke baad dikhega) -->
+      <div id="detailPublishBox" class="publish-confirm-box hidden">
+        <div id="detailPublishBanner" class="success-banner"></div>
+        <label>
+          <span id="detailForumPostLabel">Forum Thread Post (Ready to paste)</span>
+          <textarea id="detailThreadText" class="tt-textarea share-textarea" rows="4" readonly></textarea>
+        </label>
+        <div class="publish-confirm-actions">
+          <button id="copyAndOpenThreadBtn" class="tt-btn tt-btn-amber tt-shine" type="button">Copy &amp; Go to Thread ↗</button>
+          <button id="copyThreadPostBtn" class="tt-btn tt-btn-green tt-shine" type="button">Copy for Thread</button>
+          <button id="copyDirectLinkBtn" class="tt-btn tt-btn-blue tt-shine" type="button">Copy Link Only</button>
+        </div>
+      </div>
+
+      <!-- Single Maze Dedicated Layout -->
+      <div id="detailSingleWrap" class="detail-single-layout">
+        <div class="detail-canvas-panel">
+          <canvas id="detailCanvas" width="960" height="600"></canvas>
+        </div>
+
+        <div class="detail-info-panel">
+          <div class="detail-head-row">
+            <h2 id="detailTitle" class="detail-title"></h2>
+            <span id="detailCategory" class="badge"></span>
+          </div>
+
+          <div class="detail-author-row">
+            <button id="detailAuthorBtn" class="author-btn" type="button"></button>
+            <span id="detailTime" class="detail-time"></span>
+          </div>
+
+          <div id="detailStats" class="detail-stats-grid"></div>
+
+          <div class="detail-actions">
+            <button id="detailCopyCodeBtn" class="tt-btn tt-btn-blue tt-shine full-width" type="button">Copy Code</button>
+            <div class="detail-actions-row">
+              <button id="detailLikeBtn" class="tt-btn tt-btn-grey tt-btn-sm tt-btn-like" type="button">♥ 0</button>
+              <button id="detailPngBtn" class="tt-btn tt-btn-grey tt-btn-sm" type="button">PNG</button>
+              <button id="detailJsonBtn" class="tt-btn tt-btn-grey tt-btn-sm" type="button">.JSON</button>
+              <button id="detailFlagBtn" class="tt-btn tt-btn-grey tt-btn-sm tt-btn-flag" type="button">⚑</button>
+            </div>
+            <button id="detailAdminDelBtn" class="tt-btn tt-btn-red tt-btn-sm full-width hidden" type="button">Delete Maze (Admin)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Multi-Map Pack Dedicated Layout -->
+      <div id="detailPackWrap" class="hidden">
+        <div class="section-head">
+          <div class="section-title-wrap">
+            <h2 id="detailPackTitle"></h2>
+            <span id="detailPackMeta" class="count-pill"></span>
+          </div>
+        </div>
+        <div id="detailPackGrid" class="gallery"></div>
+      </div>
     </section>
 
     <!-- Latest Mazes Showcase -->
@@ -124,12 +193,14 @@
   <footer class="footer">
     <span id="footerBrand">TankTrouble Community Mazes</span>
     <span>•</span>
+    <a id="footerThreadLink" href="https://tanktrouble.com/forum?threadId=476402&id=1225254" target="_blank" rel="noopener">Forum Thread ↗</a>
+    <span>•</span>
     <a id="footerExtLink" href="https://github.com/invincibletanktrouble/TankTroubleMazeImportExport" target="_blank" rel="noopener">Maze Import/Export by Invincible</a>
     <span>•</span>
     <button id="adminEntryBtn" class="footer-link-btn" type="button">Admin Login</button>
   </footer>
 
-  <!-- Submit Single / Multiple Mazes Modal -->
+  <!-- Submit Single / Multiple Mazes Modal (Fields only appear after input) -->
   <div id="submitModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-card modal-lg">
       <div class="modal-header">
@@ -162,11 +233,11 @@
           <button id="clearBatchBtn" class="tt-btn tt-btn-grey tt-btn-sm" type="button">Clear All</button>
         </div>
 
-        <!-- Single Map View -->
-        <div id="singleFields" class="submit-section">
+        <!-- Single Map Fields (Hidden until user inputs a valid maze) -->
+        <div id="singleFields" class="submit-section hidden">
           <div class="preview-tray">
             <canvas id="previewCanvas" width="640" height="400"></canvas>
-            <span id="previewHint">Paste a code or drop files above to preview</span>
+            <span id="previewHint"></span>
           </div>
 
           <div class="row-2">
@@ -192,7 +263,7 @@
           </label>
         </div>
 
-        <!-- Multi-Map Bulk View -->
+        <!-- Multi-Map Bulk Fields (Hidden until user inputs 2+ mazes) -->
         <div id="bulkFields" class="submit-section hidden">
           <label>
             <span id="bulkAuthorLabel">Your Name (IGN for all maps in this batch)</span>
@@ -210,51 +281,8 @@
         </div>
 
         <div id="formError" class="form-error"></div>
-        <button id="submitBtn" type="submit" class="tt-btn tt-btn-green tt-shine full-width">Publish Maze</button>
+        <button id="submitBtn" type="submit" class="tt-btn tt-btn-green tt-shine full-width hidden">Publish Maze</button>
       </form>
-    </div>
-  </div>
-
-  <!-- Maze Detail / Share Confirmation Modal -->
-  <div id="shareModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h2 id="shareTitle">Share Maze</h2>
-        <button id="closeShareBtn" class="tt-btn tt-btn-red tt-close-btn" type="button" aria-label="Close">✕</button>
-      </div>
-
-      <div class="modal-body">
-        <div id="shareSuccessBanner" class="success-banner hidden"></div>
-
-        <div id="shareSinglePreview" class="preview-tray">
-          <canvas id="shareCanvas" width="640" height="400"></canvas>
-          <div id="shareMeta" class="share-meta"></div>
-        </div>
-
-        <div id="shareBulkPreview" class="hidden">
-          <div id="shareBulkGrid" class="share-bulk-grid"></div>
-          <div id="shareBulkMeta" class="share-meta"></div>
-        </div>
-
-        <label>
-          <span id="forumPostLabel">Forum Thread Post (Ready to paste)</span>
-          <textarea id="shareThreadText" class="tt-textarea share-textarea" rows="5" readonly></textarea>
-        </label>
-
-        <div class="share-btn-grid">
-          <button id="copyThreadPostBtn" class="tt-btn tt-btn-green tt-shine" type="button">Copy for Thread</button>
-          <button id="copyDirectLinkBtn" class="tt-btn tt-btn-blue tt-shine" type="button">Copy Link Only</button>
-        </div>
-
-        <button id="openForumThreadBtn" class="tt-btn tt-btn-amber tt-shine full-width hidden" type="button">Copy &amp; Open Forum Thread ↗</button>
-
-        <div id="shareSecondaryRow" class="share-secondary-row">
-          <button id="shareLikeBtn" class="tt-btn tt-btn-grey tt-btn-sm tt-btn-like" type="button">♥ 0</button>
-          <button id="shareCopyCodeBtn" class="tt-btn tt-btn-blue tt-btn-sm btn-grow" type="button">Copy Code</button>
-          <button id="sharePngBtn" class="tt-btn tt-btn-grey tt-btn-sm" type="button">PNG</button>
-          <button id="shareJsonBtn" class="tt-btn tt-btn-grey tt-btn-sm" type="button">.JSON</button>
-        </div>
-      </div>
     </div>
   </div>
 
@@ -316,6 +344,6 @@
 
   <div id="confettiLayer" class="confetti-layer" aria-hidden="true"></div>
   <div id="toast" class="toast hidden"></div>
-  <script src="./app.js?v=6"></script>
+  <script src="./app.js?v=7"></script>
 </body>
 </html>
