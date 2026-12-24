@@ -1,8 +1,7 @@
 // === 1. CONFIG ===
 const SUPABASE_URL = "https://wofiryhopyfcupdkwyec.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_iA3GdEtzS0JwqHzyz_MW0A_hWyUCR4L";
-// Optional: Apne TankTrouble forum thread ka link yahan daalo to "Copy & Open Forum Thread" button dikhega
-const FORUM_THREAD_URL = "";
+const FORUM_THREAD_URL = "https://tanktrouble.com/forum?threadId=476402&id=1225254";
 
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
@@ -47,8 +46,13 @@ const I18N = {
     statCopies: (n) => `${n} Cop${n === 1 ? "y" : "ies"}`,
     themeLight: "☀ Light",
     themeDark: "☾ Dark",
+    forumNav: "Forum Thread ↗",
+    goToThread: "Go to Thread ↗",
     getExtension: "Get Extension",
     submitMazeBtn: "+ Submit Maze",
+    backToGallery: "← Back to Gallery",
+    copyLinkBtn: "🔗 Copy Link",
+    copyPackLinkBtn: "🔗 Copy Pack Link",
     latestHeading: "Latest Mazes",
     viewAllBtn: "View All ↓",
     galleryHeading: "Community Mazes",
@@ -64,11 +68,18 @@ const I18N = {
     emptyFilter: "No mazes match your search or filter.",
     loadFail: "Failed to load mazes. Check Supabase config.",
     copyCode: "Copy Code",
+    copyFullCode: "Copy TTMAZE1 Code",
     shareBtn: "Link",
     pngBtn: "PNG",
     jsonBtn: ".JSON",
     byAuthor: (a) => `by ${a}`,
     deleteAdmin: "Delete Maze (Admin)",
+    statSizeLbl: "Size",
+    statTanksLbl: "Tanks",
+    statCratesLbl: "Crates",
+    statLikesLbl: "Likes",
+    statCopiesLbl: "Copies",
+    statCatLbl: "Type",
     prevPage: "← Prev",
     nextPage: "Next →",
     pageOf: (p, total) => `Page ${p} of ${total}`,
@@ -87,7 +98,6 @@ const I18N = {
     pasteLabel: "Paste Single or Multiple TTMAZE1 Codes / JSON",
     pastePlaceholder: "Paste 1 code, multiple TTMAZE1:... codes (one per line), or a JSON pack...",
     clearAll: "Clear All",
-    previewHintEmpty: "Paste a code or drop files above to preview",
     previewHintBad: "No valid TankTrouble maze data found",
     validMaze: (info) => `Valid maze • ${info}`,
     mapNameLabel: "Map Name",
@@ -107,15 +117,13 @@ const I18N = {
     dupFoundSingle: (name, author) => `Duplicate map! Already uploaded as "${name}" by ${author}.`,
     dupAllSkipped: (n) => `All ${n} maze(s) are already in the gallery.`,
     viewExisting: "View Existing",
-    sharePublishedOne: "Maze Published!",
-    sharePublishedMany: (n) => `${n} Mazes Published!`,
-    sharePackTitle: (n) => `Shared Maze Pack (${n})`,
-    shareBannerOne: "Maze published! Copy the post below and paste it in the TankTrouble forum thread to share & confirm.",
-    shareBannerMany: (n) => `${n} maps live! Copy the post below and paste it in the TankTrouble forum thread.`,
+    sharePackTitle: (n) => `Maze Pack (${n})`,
+    shareBannerOne: "Maze published! Copy the confirmation post below and paste it in the TankTrouble forum thread.",
+    shareBannerMany: (n) => `${n} maps published! Copy the post below and paste it in the TankTrouble forum thread.`,
     forumPostLabel: "Forum Thread Post (Ready to paste)",
     copyThreadBtn: "Copy for Thread",
-    copyLinkBtn: "Copy Link Only",
-    openThreadBtn: "Copy & Open Forum Thread ↗",
+    copyLinkOnlyBtn: "Copy Link Only",
+    openThreadBtn: "Copy & Go to Thread ↗",
     reportTitle: "Report Maze",
     reportingPrefix: "Reporting:",
     reasonLabel: "Reason",
@@ -147,14 +155,19 @@ const I18N = {
     footerExt: "Maze Import/Export by Invincible",
   },
   zh: {
-    siteTitle: "TankTrouble 地图广场",
+    siteTitle: "TankTrouble 社区地图",
     statMazes: (n) => `${n} 张地图`,
     statLikes: (n) => `${n} 赞`,
     statCopies: (n) => `${n} 次复制`,
     themeLight: "☀ 浅色",
     themeDark: "☾ 深色",
+    forumNav: "论坛帖子 ↗",
+    goToThread: "前往论坛帖子 ↗",
     getExtension: "获取插件",
     submitMazeBtn: "+ 发布地图",
+    backToGallery: "← 返回地图广场",
+    copyLinkBtn: "🔗 复制链接",
+    copyPackLinkBtn: "🔗 复制合集链接",
     latestHeading: "最新发布",
     viewAllBtn: "查看全部 ↓",
     galleryHeading: "社区地图",
@@ -164,17 +177,24 @@ const I18N = {
     searchPlaceholder: "搜索地图名或作者...",
     catAll: "全部",
     catArt: "艺术 / 趣味",
-    authorFilter: (name, n) => `作者：${name}（共 ${n} 张地图）`,
+    authorFilter: (name, n) => `作者：${name}（共 ${n} 张）`,
     clearBtn: "✕ 清除",
     emptyFirst: "暂无地图，点击「+ 发布地图」上传第一张吧！",
-    emptyFilter: "没有符合搜索或筛选条件的地图。",
-    loadFail: "加载地图失败，请检查 Supabase 配置。",
+    emptyFilter: "没有符合条件的地图。",
+    loadFail: "加载失败，请检查 Supabase 配置。",
     copyCode: "复制代码",
+    copyFullCode: "复制 TTMAZE1 分享码",
     shareBtn: "链接",
     pngBtn: "PNG",
     jsonBtn: ".JSON",
     byAuthor: (a) => `作者：${a}`,
     deleteAdmin: "删除地图（管理员）",
+    statSizeLbl: "尺寸",
+    statTanksLbl: "坦克",
+    statCratesLbl: "武器箱",
+    statLikesLbl: "点赞",
+    statCopiesLbl: "复制",
+    statCatLbl: "分类",
     prevPage: "← 上一页",
     nextPage: "下一页 →",
     pageOf: (p, total) => `第 ${p} / ${total} 页`,
@@ -193,7 +213,6 @@ const I18N = {
     pasteLabel: "粘贴单个或多个 TTMAZE1 分享码 / JSON",
     pastePlaceholder: "粘贴 1 个代码、多行 TTMAZE1:... 代码或 JSON 备份包...",
     clearAll: "清空",
-    previewHintEmpty: "在上方粘贴代码或拖入文件即可预览",
     previewHintBad: "未找到有效的 TankTrouble 地图数据",
     validMaze: (info) => `地图有效 • ${info}`,
     mapNameLabel: "地图名称",
@@ -213,15 +232,13 @@ const I18N = {
     dupFoundSingle: (name, author) => `检测到重复地图！已存在：「${name}」（作者：${author}）。`,
     dupAllSkipped: (n) => `这 ${n} 张地图都已存在于广场中。`,
     viewExisting: "查看已有地图",
-    sharePublishedOne: "发布成功！",
-    sharePublishedMany: (n) => `成功发布 ${n} 张地图！`,
-    sharePackTitle: (n) => `分享地图合集（${n} 张）`,
-    shareBannerOne: "地图已发布！复制下方内容粘贴到 TankTrouble 论坛帖子即可分享确认。",
-    shareBannerMany: (n) => `已上线 ${n} 张地图！复制下方内容粘贴到论坛帖子吧。`,
+    sharePackTitle: (n) => `地图合集（${n} 张）`,
+    shareBannerOne: "地图已发布！复制下方内容并粘贴到 TankTrouble 论坛帖子确认。",
+    shareBannerMany: (n) => `已发布 ${n} 张地图！复制下方内容粘贴到论坛帖子吧。`,
     forumPostLabel: "论坛发帖内容（可直接粘贴）",
     copyThreadBtn: "复制发帖内容",
-    copyLinkBtn: "仅复制链接",
-    openThreadBtn: "复制并打开论坛帖子 ↗",
+    copyLinkOnlyBtn: "仅复制链接",
+    openThreadBtn: "复制并前往论坛帖子 ↗",
     reportTitle: "举报地图",
     reportingPrefix: "正在举报：",
     reasonLabel: "原因",
@@ -239,7 +256,7 @@ const I18N = {
     toastJsonDone: (n) => `已下载 ${n}.json`,
     toastAlreadyLiked: "你已经点过赞了！",
     toastAlreadyReported: "你已经举报过这张地图了",
-    toastReportSent: "举报已提交给管理员，谢谢！",
+    toastReportSent: "举报已提交，谢谢！",
     toastPublishedOne: "地图发布成功！",
     toastPublishedMany: (n) => `已发布 ${n} 张地图！`,
     toastDupDb: "这张地图已经存在于广场中！",
@@ -249,18 +266,23 @@ const I18N = {
     errNeedName: "请输入地图名称。",
     errMaxBatch: (n) => `单次最多上传 ${n} 张地图。`,
     justNow: "刚刚",
-    footerBrand: "TankTrouble 社区地图广场",
+    footerBrand: "TankTrouble 社区地图",
     footerExt: "Maze Import/Export 插件（Invincible 制作）",
   },
   vi: {
-    siteTitle: "Thư Viện Map TankTrouble",
+    siteTitle: "TankTrouble Community Mazes",
     statMazes: (n) => `${n} Map`,
     statLikes: (n) => `${n} Thích`,
     statCopies: (n) => `${n} Lượt chép`,
     themeLight: "☀ Sáng",
     themeDark: "☾ Tối",
+    forumNav: "Topic Diễn Đàn ↗",
+    goToThread: "Mở Topic ↗",
     getExtension: "Tải Tiện Ích",
     submitMazeBtn: "+ Đăng Map",
+    backToGallery: "← Quay lại Thư viện",
+    copyLinkBtn: "🔗 Chép Link",
+    copyPackLinkBtn: "🔗 Chép Link Bộ Map",
     latestHeading: "Map Mới Nhất",
     viewAllBtn: "Xem tất cả ↓",
     galleryHeading: "Map Cộng Đồng",
@@ -274,13 +296,20 @@ const I18N = {
     clearBtn: "✕ Xóa lọc",
     emptyFirst: "Chưa có map nào. Bấm '+ Đăng Map' để thêm map đầu tiên!",
     emptyFilter: "Không tìm thấy map phù hợp.",
-    loadFail: "Không tải được map. Hãy kiểm tra cấu hình Supabase.",
+    loadFail: "Không tải được map. Kiểm tra cấu hình Supabase.",
     copyCode: "Chép Mã",
+    copyFullCode: "Chép Mã TTMAZE1",
     shareBtn: "Link",
     pngBtn: "PNG",
     jsonBtn: ".JSON",
     byAuthor: (a) => `bởi ${a}`,
     deleteAdmin: "Xóa Map (Admin)",
+    statSizeLbl: "Kích thước",
+    statTanksLbl: "Xe tăng",
+    statCratesLbl: "Hộp",
+    statLikesLbl: "Thích",
+    statCopiesLbl: "Lượt chép",
+    statCatLbl: "Loại",
     prevPage: "← Trước",
     nextPage: "Sau →",
     pageOf: (p, total) => `Trang ${p} / ${total}`,
@@ -299,7 +328,6 @@ const I18N = {
     pasteLabel: "Dán 1 hoặc nhiều mã TTMAZE1 / JSON",
     pastePlaceholder: "Dán 1 mã, nhiều mã TTMAZE1:... (mỗi dòng 1 mã) hoặc file JSON...",
     clearAll: "Xóa hết",
-    previewHintEmpty: "Dán mã hoặc thả file ở trên để xem trước",
     previewHintBad: "Không tìm thấy dữ liệu map TankTrouble hợp lệ",
     validMaze: (info) => `Map hợp lệ • ${info}`,
     mapNameLabel: "Tên Map",
@@ -319,15 +347,13 @@ const I18N = {
     dupFoundSingle: (name, author) => `Map trùng lặp! Đã tồn tại với tên "${name}" của ${author}.`,
     dupAllSkipped: (n) => `Tất cả ${n} map này đã có trong thư viện.`,
     viewExisting: "Xem Map Cũ",
-    sharePublishedOne: "Đã Đăng Map!",
-    sharePublishedMany: (n) => `Đã Đăng ${n} Map!`,
-    sharePackTitle: (n) => `Bộ Map Chia Sẻ (${n})`,
-    shareBannerOne: "Map đã lên sóng! Sao chép nội dung bên dưới và dán vào topic diễn đàn TankTrouble.",
+    sharePackTitle: (n) => `Bộ Map (${n})`,
+    shareBannerOne: "Map đã đăng! Sao chép nội dung bên dưới và dán vào topic diễn đàn TankTrouble.",
     shareBannerMany: (n) => `Đã đăng ${n} map! Sao chép bài viết bên dưới để dán vào diễn đàn.`,
     forumPostLabel: "Bài đăng diễn đàn (Sẵn sàng dán)",
     copyThreadBtn: "Chép Bài Diễn Đàn",
-    copyLinkBtn: "Chỉ Chép Link",
-    openThreadBtn: "Chép & Mở Diễn Đàn ↗",
+    copyLinkOnlyBtn: "Chỉ Chép Link",
+    openThreadBtn: "Chép & Mở Topic ↗",
     reportTitle: "Báo Cáo Map",
     reportingPrefix: "Báo cáo:",
     reasonLabel: "Lý do",
@@ -345,7 +371,7 @@ const I18N = {
     toastJsonDone: (n) => `Đã tải ${n}.json`,
     toastAlreadyLiked: "Bạn đã thích map này rồi!",
     toastAlreadyReported: "Bạn đã báo cáo map này rồi",
-    toastReportSent: "Đã gửi báo cáo cho admin. Cảm ơn bạn!",
+    toastReportSent: "Đã gửi báo cáo cho admin!",
     toastPublishedOne: "Đăng map thành công!",
     toastPublishedMany: (n) => `Đã đăng ${n} map!`,
     toastDupDb: "Map này đã có sẵn trong thư viện!",
@@ -355,18 +381,23 @@ const I18N = {
     errNeedName: "Vui lòng nhập tên Map.",
     errMaxBatch: (n) => `Tối đa ${n} map mỗi lần đăng.`,
     justNow: "Vừa xong",
-    footerBrand: "Thư Viện Map Cộng Đồng TankTrouble",
+    footerBrand: "TankTrouble Community Mazes",
     footerExt: "Maze Import/Export bởi Invincible",
   },
   ru: {
-    siteTitle: "Галерея карт TankTrouble",
+    siteTitle: "TankTrouble Community Mazes",
     statMazes: (n) => `Карт: ${n}`,
     statLikes: (n) => `Лайков: ${n}`,
     statCopies: (n) => `Копий: ${n}`,
     themeLight: "☀ Светлая",
     themeDark: "☾ Тёмная",
+    forumNav: "Тема форума ↗",
+    goToThread: "На форум ↗",
     getExtension: "Расширение",
     submitMazeBtn: "+ Добавить",
+    backToGallery: "← Назад в галерею",
+    copyLinkBtn: "🔗 Ссылка",
+    copyPackLinkBtn: "🔗 Ссылка на набор",
     latestHeading: "Новые карты",
     viewAllBtn: "Смотреть все ↓",
     galleryHeading: "Карты сообщества",
@@ -379,14 +410,21 @@ const I18N = {
     authorFilter: (name, n) => `Автор: ${name} (карт: ${n})`,
     clearBtn: "✕ Сброс",
     emptyFirst: "Карт пока нет. Нажмите «+ Добавить», чтобы загрузить первую!",
-    emptyFilter: "Нет карт, подходящих под поиск или фильтр.",
-    loadFail: "Не удалось загрузить карты. Проверьте настройки Supabase.",
+    emptyFilter: "Нет карт, подходящих под фильтр.",
+    loadFail: "Не удалось загрузить карты. Проверьте Supabase.",
     copyCode: "Копировать",
+    copyFullCode: "Копировать код TTMAZE1",
     shareBtn: "Ссылка",
     pngBtn: "PNG",
     jsonBtn: ".JSON",
     byAuthor: (a) => `от ${a}`,
     deleteAdmin: "Удалить карту (Админ)",
+    statSizeLbl: "Размер",
+    statTanksLbl: "Танки",
+    statCratesLbl: "Ящики",
+    statLikesLbl: "Лайки",
+    statCopiesLbl: "Копии",
+    statCatLbl: "Тип",
     prevPage: "← Назад",
     nextPage: "Далее →",
     pageOf: (p, total) => `Стр. ${p} из ${total}`,
@@ -405,7 +443,6 @@ const I18N = {
     pasteLabel: "Вставьте один или несколько кодов TTMAZE1 / JSON",
     pastePlaceholder: "Вставьте 1 код, несколько кодов TTMAZE1:... построчно или JSON...",
     clearAll: "Очистить",
-    previewHintEmpty: "Вставьте код или перетащите файлы для предпросмотра",
     previewHintBad: "Корректные данные карты TankTrouble не найдены",
     validMaze: (info) => `Карта готова • ${info}`,
     mapNameLabel: "Название карты",
@@ -418,21 +455,19 @@ const I18N = {
     publishingMany: (n) => `Публикация (${n})...`,
     detectedReady: (n, dup, sk) => {
       const parts = [`готово: ${n}`];
-      if (dup) parts.push(`дубликатов пропущено: ${dup}`);
+      if (dup) parts.push(`дубликатов: ${dup}`);
       if (sk) parts.push(`ошибок: ${sk}`);
       return parts.join(" • ");
     },
-    dupFoundSingle: (name, author) => `Дубликат! Эта карта уже загружена как «${name}» (автор: ${author}).`,
+    dupFoundSingle: (name, author) => `Дубликат! Карта уже загружена как «${name}» (${author}).`,
     dupAllSkipped: (n) => `Все ${n} карт(ы) уже есть в галерее.`,
     viewExisting: "Открыть карту",
-    sharePublishedOne: "Карта опубликована!",
-    sharePublishedMany: (n) => `Опубликовано карт: ${n}!`,
     sharePackTitle: (n) => `Набор карт (${n})`,
-    shareBannerOne: "Карта опубликована! Скопируйте текст ниже и вставьте в тему на форуме TankTrouble.",
+    shareBannerOne: "Карта опубликована! Скопируйте пост ниже и вставьте в тему на форуме TankTrouble.",
     shareBannerMany: (n) => `Опубликовано ${n} карт! Скопируйте пост ниже для форума.`,
     forumPostLabel: "Пост для форума (готов к вставке)",
     copyThreadBtn: "Копировать пост",
-    copyLinkBtn: "Только ссылку",
+    copyLinkOnlyBtn: "Только ссылку",
     openThreadBtn: "Скопировать и открыть тему ↗",
     reportTitle: "Пожаловаться на карту",
     reportingPrefix: "Карта:",
@@ -450,8 +485,8 @@ const I18N = {
     toastPngDone: (n) => `Скачан ${n}.png`,
     toastJsonDone: (n) => `Скачан ${n}.json`,
     toastAlreadyLiked: "Вы уже лайкнули эту карту!",
-    toastAlreadyReported: "Вы уже отправили жалобу на эту карту",
-    toastReportSent: "Жалоба отправлена админу. Спасибо!",
+    toastAlreadyReported: "Вы уже пожаловались на эту карту",
+    toastReportSent: "Жалоба отправлена админу!",
     toastPublishedOne: "Карта опубликована!",
     toastPublishedMany: (n) => `Опубликовано карт: ${n}!`,
     toastDupDb: "Точно такая же карта уже есть в галерее!",
@@ -461,7 +496,7 @@ const I18N = {
     errNeedName: "Введите название карты.",
     errMaxBatch: (n) => `Максимум ${n} карт за одну загрузку.`,
     justNow: "Только что",
-    footerBrand: "Галерея карт сообщества TankTrouble",
+    footerBrand: "TankTrouble Community Mazes",
     footerExt: "Maze Import/Export от Invincible",
   },
 };
@@ -493,8 +528,7 @@ let reportsVisible = false;
 let pendingReportMaze = null;
 let pendingEntries = [];
 let duplicatePreviewMaze = null;
-let activeShareMazes = [];
-let activeShareParsed = null;
+let detailState = null; // { mazes: [], justPublished: boolean, parsedSingle: object|null }
 let isPublishing = false;
 let statValues = { mazes: 0, likes: 0, copies: 0 };
 
@@ -537,8 +571,11 @@ function renderLangMenu() {
       currentLang = opt.code;
       try { localStorage.setItem(LANG_KEY, currentLang); } catch {}
       applyI18n();
-      renderLatestSection();
-      renderGallery();
+      if (detailState) renderDetailPage();
+      else {
+        renderLatestSection();
+        renderGallery();
+      }
       renderReportsSection();
     });
     langMenu.appendChild(b);
@@ -563,8 +600,19 @@ document.addEventListener("click", () => {
 function applyI18n() {
   document.documentElement.lang = currentLang;
   document.getElementById("navTitle").textContent = t("siteTitle");
+  document.getElementById("forumNavBtn").textContent = t("forumNav");
   document.getElementById("getExtBtn").textContent = t("getExtension");
   document.getElementById("openSubmitBtn").textContent = t("submitMazeBtn");
+  document.getElementById("backToGalleryBtn").textContent = t("backToGallery");
+  document.getElementById("detailThreadLink").textContent = t("goToThread");
+  document.getElementById("detailForumPostLabel").textContent = t("forumPostLabel");
+  document.getElementById("copyAndOpenThreadBtn").textContent = t("openThreadBtn");
+  document.getElementById("copyThreadPostBtn").textContent = t("copyThreadBtn");
+  document.getElementById("copyDirectLinkBtn").textContent = t("copyLinkOnlyBtn");
+  document.getElementById("detailCopyCodeBtn").textContent = t("copyFullCode");
+  document.getElementById("detailPngBtn").textContent = t("pngBtn");
+  document.getElementById("detailJsonBtn").textContent = t("jsonBtn");
+  document.getElementById("detailAdminDelBtn").textContent = t("deleteAdmin");
   document.getElementById("latestHeading").textContent = t("latestHeading");
   document.getElementById("viewAllLatestBtn").textContent = t("viewAllBtn");
   document.getElementById("galleryHeading").textContent = t("galleryHeading");
@@ -574,6 +622,7 @@ function applyI18n() {
   document.getElementById("refreshReportsBtn").textContent = t("refreshBtn");
   document.getElementById("adminLogoutBtn").textContent = t("logoutBtn");
   document.getElementById("footerBrand").textContent = t("footerBrand");
+  document.getElementById("footerThreadLink").textContent = t("forumNav");
   document.getElementById("footerExtLink").textContent = t("footerExt");
   document.getElementById("adminEntryBtn").textContent = adminSession ? t("adminActive") : t("adminLogin");
 
@@ -587,7 +636,6 @@ function applyI18n() {
     else if (b.dataset.cat === "Art / Fun") b.textContent = t("catArt");
   });
 
-  // Modals
   document.getElementById("modalTitle").textContent = t("submitTitle");
   document.getElementById("dropzoneTitle").textContent = t("dropTitle");
   document.getElementById("dropzoneSub").textContent = t("dropSub");
@@ -600,13 +648,6 @@ function applyI18n() {
   document.getElementById("authorLabel").textContent = t("authorLabel");
   document.getElementById("categoryLabel").textContent = t("categoryLabel");
   document.getElementById("bulkAuthorLabel").textContent = t("bulkAuthorLabel");
-  document.getElementById("forumPostLabel").textContent = t("forumPostLabel");
-  document.getElementById("copyThreadPostBtn").textContent = t("copyThreadBtn");
-  document.getElementById("copyDirectLinkBtn").textContent = t("copyLinkBtn");
-  document.getElementById("openForumThreadBtn").textContent = t("openThreadBtn");
-  document.getElementById("shareCopyCodeBtn").textContent = t("copyCode");
-  document.getElementById("sharePngBtn").textContent = t("pngBtn");
-  document.getElementById("shareJsonBtn").textContent = t("jsonBtn");
   document.getElementById("reportTitle").textContent = t("reportTitle");
   document.getElementById("reportingPrefix").textContent = t("reportingPrefix");
   document.getElementById("reasonLabel").textContent = t("reasonLabel");
@@ -625,7 +666,7 @@ function applyI18n() {
   }
 }
 
-// === BASE64, CANONICAL FINGERPRINT (DUPLICATE DETECTION) & PARSER ===
+// === BASE64, DUPLICATE FINGERPRINT & PARSER ===
 function toBase64(str) {
   const bytes = new TextEncoder().encode(str);
   let bin = "";
@@ -646,7 +687,6 @@ function encodeShareCode(name, data) {
   return CODE_PREFIX + toBase64(JSON.stringify({ v: 1, name: name || "Untitled", data }));
 }
 
-// 128-bit deterministic fingerprint over geometry/colors/spawns (ignores map name)
 function computeMazeHash(data) {
   const sortSpawns = (arr) =>
     (Array.isArray(arr) ? arr : [])
@@ -682,15 +722,9 @@ function rebuildExistingHashMap() {
   for (const m of allMazes) {
     let h = m.maze_hash;
     if (!h) {
-      try {
-        h = computeMazeHash(parseMazeCode(m.code).parsed.data);
-      } catch {
-        continue;
-      }
+      try { h = computeMazeHash(parseMazeCode(m.code).parsed.data); } catch { continue; }
     }
-    if (h && !existingHashMap.has(h)) {
-      existingHashMap.set(h, m);
-    }
+    if (h && !existingHashMap.has(h)) existingHashMap.set(h, m);
   }
 }
 
@@ -718,9 +752,7 @@ function sanitizeMazeEntry(obj, fallbackName = "Untitled", originalCode = null) 
     return null;
   }
 
-  if (!data.tiles.length || !Array.isArray(data.tiles[0]) || !data.tiles[0].length) {
-    return null;
-  }
+  if (!data.tiles.length || !Array.isArray(data.tiles[0]) || !data.tiles[0].length) return null;
 
   const normalizedData = {
     tiles: data.tiles,
@@ -734,20 +766,12 @@ function sanitizeMazeEntry(obj, fallbackName = "Untitled", originalCode = null) 
   const code = originalCode || encodeShareCode(cleanName, normalizedData);
   const hash = computeMazeHash(normalizedData);
 
-  return {
-    name: cleanName,
-    category: detectCategory(normalizedData),
-    data: normalizedData,
-    code,
-    hash,
-  };
+  return { name: cleanName, category: detectCategory(normalizedData), data: normalizedData, code, hash };
 }
 
 function parseMazeCode(raw) {
   const trimmed = (raw || "").trim();
-  if (!trimmed.startsWith(CODE_PREFIX)) {
-    throw new Error("Code must start with TTMAZE1:");
-  }
+  if (!trimmed.startsWith(CODE_PREFIX)) throw new Error("Code must start with TTMAZE1:");
   const jsonStr = fromBase64(trimmed.slice(CODE_PREFIX.length).trim());
   const parsed = JSON.parse(jsonStr);
   const tiles = parsed?.data?.tiles;
@@ -811,8 +835,7 @@ function parseBulkMazeInput(rawText, fallbackName = "Untitled") {
   let skipped = 0;
   for (const ln of lines) {
     try {
-      const parsed = JSON.parse(ln);
-      const entry = sanitizeMazeEntry(parsed, fallbackName);
+      const entry = sanitizeMazeEntry(JSON.parse(ln), fallbackName);
       if (entry) items.push(entry);
       else skipped++;
     } catch {
@@ -978,11 +1001,9 @@ function downloadBrandedPng(maze, parsedObj) {
   out.height = outH;
   const ctx = out.getContext("2d");
 
-  // Outer canvas background
   ctx.fillStyle = isDark ? "#11151d" : "#e4e8f0";
   ctx.fillRect(0, 0, outW, outH);
 
-  // Main Card
   roundRectPath(ctx, outerPad, outerPad, cardW, cardH, 18);
   ctx.fillStyle = isDark ? "#202633" : "#ffffff";
   ctx.fill();
@@ -990,7 +1011,6 @@ function downloadBrandedPng(maze, parsedObj) {
   ctx.strokeStyle = isDark ? "#384357" : "#c5cedb";
   ctx.stroke();
 
-  // Top Accent Strip inside Card
   ctx.save();
   roundRectPath(ctx, outerPad, outerPad, cardW, cardH, 18);
   ctx.clip();
@@ -1002,7 +1022,6 @@ function downloadBrandedPng(maze, parsedObj) {
   ctx.fillRect(outerPad, outerPad, cardW, 6);
   ctx.restore();
 
-  // Card Top Header (Brand + Category Pill)
   const headCenterY = outerPad + 32;
   ctx.fillStyle = isDark ? "#9aa7ba" : "#5a6575";
   ctx.font = '800 15px "Arial Rounded MT Bold", Arial, sans-serif';
@@ -1010,7 +1029,6 @@ function downloadBrandedPng(maze, parsedObj) {
   ctx.textAlign = "left";
   ctx.fillText("TANKTROUBLE COMMUNITY MAZES", outerPad + innerPad, headCenterY);
 
-  // Category Badge
   const catText = maze.category || "Art / Fun";
   ctx.font = '800 14px "Arial Rounded MT Bold", Arial, sans-serif';
   const catW = Math.max(54, ctx.measureText(catText).width + 24);
@@ -1026,7 +1044,6 @@ function downloadBrandedPng(maze, parsedObj) {
   ctx.textAlign = "center";
   ctx.fillText(catText, catX + catW / 2, headCenterY);
 
-  // Maze Tray
   const trayX = outerPad + innerPad;
   const trayY = outerPad + headerH;
   const trayW = cardW - innerPad * 2;
@@ -1046,7 +1063,6 @@ function downloadBrandedPng(maze, parsedObj) {
   ctx.drawImage(mazeCanvas, drawX, trayY);
   ctx.restore();
 
-  // Footer (Name, Author, Stats, Site URL)
   const footTop = trayY + trayH + 14;
   ctx.textAlign = "left";
   ctx.fillStyle = isDark ? "#eef2f7" : "#1d242e";
@@ -1117,7 +1133,7 @@ function spawnSparks(x, y, count = 12, radius = 64, palette = FX_COLORS) {
 
 function celebrateBurst() {
   const cx = window.innerWidth / 2;
-  const cy = window.innerHeight * 0.34;
+  const cy = window.innerHeight * 0.3;
   spawnSparks(cx, cy, 26, 175, FX_COLORS);
   setTimeout(() => spawnSparks(cx - 120, cy + 40, 14, 110, FX_COLORS), 120);
   setTimeout(() => spawnSparks(cx + 120, cy + 40, 14, 110, FX_COLORS), 200);
@@ -1217,6 +1233,7 @@ function buildPackForumText(mazes) {
 }
 
 function formatTimeAgo(dateStr) {
+  if (!dateStr) return "";
   const diffSec = Math.max(0, Math.floor((Date.now() - new Date(dateStr).getTime()) / 1000));
   if (diffSec < 60) return t("justNow");
   const mins = Math.floor(diffSec / 60);
@@ -1262,12 +1279,18 @@ function syncLikeButtons(mazeId, newCount) {
     btn.classList.add("heart-pop");
     btn.textContent = `♥ ${newCount}`;
   });
+  document.querySelectorAll(`[data-stat-likes="${mazeId}"]`).forEach((el) => {
+    el.textContent = String(newCount);
+  });
   updateHeaderStats();
 }
 
 function syncCopyBadges(mazeId, newCopies) {
   document.querySelectorAll(`[data-copies-id="${mazeId}"]`).forEach((el) => {
     el.textContent = `↓ ${newCopies}`;
+  });
+  document.querySelectorAll(`[data-stat-copies="${mazeId}"]`).forEach((el) => {
+    el.textContent = String(newCopies);
   });
   updateHeaderStats();
 }
@@ -1329,10 +1352,16 @@ function setSortMode(mode) {
 function setAuthorFilter(authorName) {
   activeAuthor = (authorName || "").trim();
   currentPage = 1;
+  if (detailState) {
+    detailState = null;
+    document.getElementById("mazeDetailView").classList.add("hidden");
+    document.getElementById("gallerySection").classList.remove("hidden");
+    document.title = t("siteTitle");
+  }
   try {
     const url = getBaseSiteUrl();
     if (activeAuthor) url.searchParams.set("author", activeAuthor);
-    window.history.replaceState(null, "", url.pathname + url.search);
+    window.history.pushState(null, "", url.pathname + url.search);
   } catch {}
   renderLatestSection();
   renderGallery();
@@ -1341,175 +1370,292 @@ function setAuthorFilter(authorName) {
   }
 }
 
-function hasValidForumUrl() {
-  return /^https?:\/\//i.test((FORUM_THREAD_URL || "").trim());
-}
+// === DEDICATED MAZE / PACK PAGE ===
+const mazeDetailView = document.getElementById("mazeDetailView");
+const latestSectionEl = document.getElementById("latestSection");
+const gallerySectionEl = document.getElementById("gallerySection");
+const detailCopyLinkBtn = document.getElementById("detailCopyLinkBtn");
+const detailPublishBox = document.getElementById("detailPublishBox");
+const detailPublishBanner = document.getElementById("detailPublishBanner");
+const detailThreadText = document.getElementById("detailThreadText");
+const detailSingleWrap = document.getElementById("detailSingleWrap");
+const detailCanvas = document.getElementById("detailCanvas");
+const detailTitle = document.getElementById("detailTitle");
+const detailCategory = document.getElementById("detailCategory");
+const detailAuthorBtn = document.getElementById("detailAuthorBtn");
+const detailTime = document.getElementById("detailTime");
+const detailStats = document.getElementById("detailStats");
+const detailLikeBtn = document.getElementById("detailLikeBtn");
+const detailPngBtn = document.getElementById("detailPngBtn");
+const detailJsonBtn = document.getElementById("detailJsonBtn");
+const detailFlagBtn = document.getElementById("detailFlagBtn");
+const detailAdminDelBtn = document.getElementById("detailAdminDelBtn");
+const detailPackWrap = document.getElementById("detailPackWrap");
+const detailPackTitle = document.getElementById("detailPackTitle");
+const detailPackMeta = document.getElementById("detailPackMeta");
+const detailPackGrid = document.getElementById("detailPackGrid");
 
-// === SHARE / DETAIL MODAL ===
-const shareModal = document.getElementById("shareModal");
-const shareTitle = document.getElementById("shareTitle");
-const shareSuccessBanner = document.getElementById("shareSuccessBanner");
-const shareSinglePreview = document.getElementById("shareSinglePreview");
-const shareCanvas = document.getElementById("shareCanvas");
-const shareMeta = document.getElementById("shareMeta");
-const shareBulkPreview = document.getElementById("shareBulkPreview");
-const shareBulkGrid = document.getElementById("shareBulkGrid");
-const shareBulkMeta = document.getElementById("shareBulkMeta");
-const shareThreadText = document.getElementById("shareThreadText");
-const openForumThreadBtn = document.getElementById("openForumThreadBtn");
-const shareSecondaryRow = document.getElementById("shareSecondaryRow");
-const shareLikeBtn = document.getElementById("shareLikeBtn");
-const sharePngBtn = document.getElementById("sharePngBtn");
-const shareJsonBtn = document.getElementById("shareJsonBtn");
-
-function openShareModalForMazes(mazes, { justPublished = false } = {}) {
+function openMazePage(mazes, { justPublished = false, pushHistory = true } = {}) {
   const list = Array.isArray(mazes) ? mazes.filter(Boolean) : [];
   if (!list.length) return;
 
-  activeShareMazes = list;
-  activeShareParsed = null;
+  detailState = { mazes: list, justPublished, parsedSingle: null };
+  renderDetailPage();
 
-  const isMulti = list.length > 1;
-  shareTitle.textContent = justPublished
-    ? (isMulti ? t("sharePublishedMany", list.length) : t("sharePublishedOne"))
-    : (isMulti ? t("sharePackTitle", list.length) : list[0].map_name);
+  latestSectionEl.classList.add("hidden");
+  gallerySectionEl.classList.add("hidden");
+  mazeDetailView.classList.remove("hidden");
 
-  if (justPublished) {
-    shareSuccessBanner.textContent = isMulti ? t("shareBannerMany", list.length) : t("shareBannerOne");
-    shareSuccessBanner.classList.remove("hidden");
-  } else {
-    shareSuccessBanner.classList.add("hidden");
-  }
-
-  openForumThreadBtn.classList.toggle("hidden", !hasValidForumUrl());
-
-  if (!isMulti) {
-    const maze = list[0];
-    shareSinglePreview.classList.remove("hidden");
-    shareBulkPreview.classList.add("hidden");
-    shareSecondaryRow.classList.remove("hidden");
-
-    const ctx = shareCanvas.getContext("2d");
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.clearRect(0, 0, shareCanvas.width, shareCanvas.height);
-
+  if (pushHistory) {
     try {
-      activeShareParsed = parseMazeCode(maze.code).parsed;
-      renderMaze(shareCanvas, activeShareParsed);
-    } catch {
-      ctx.fillStyle = "#98a2b8";
-      ctx.font = "bold 20px sans-serif";
-      ctx.fillText("Invalid maze preview", 24, 48);
-    }
-
-    const info = getMazeMetaInfo(activeShareParsed);
-    const copiesTxt = `↓ ${maze.copies || 0}`;
-    shareMeta.textContent = info
-      ? `${maze.map_name} • ${t("byAuthor", maze.author_name)} • ${maze.category} • ${info} • ${copiesTxt}`
-      : `${maze.map_name} • ${t("byAuthor", maze.author_name)} • ${maze.category} • ${copiesTxt}`;
-
-    shareThreadText.rows = 4;
-    shareThreadText.value = buildSingleForumText(maze, activeShareParsed);
-
-    const liked = getIdSet(LIKED_KEY).has(maze.id);
-    shareLikeBtn.dataset.likeId = maze.id;
-    shareLikeBtn.classList.toggle("liked", liked);
-    shareLikeBtn.textContent = `♥ ${maze.likes ?? 0}`;
-    sharePngBtn.classList.toggle("hidden", !activeShareParsed);
-    shareJsonBtn.classList.toggle("hidden", !activeShareParsed);
-
-    try { window.history.replaceState(null, "", `?maze=${encodeURIComponent(maze.id)}`); } catch {}
-  } else {
-    shareSinglePreview.classList.add("hidden");
-    shareBulkPreview.classList.remove("hidden");
-    shareSecondaryRow.classList.add("hidden");
-
-    shareBulkGrid.replaceChildren();
-    for (const m of list) {
-      const item = document.createElement("div");
-      item.className = "share-bulk-item";
-      const cv = document.createElement("canvas");
-      cv.width = 240;
-      cv.height = 150;
-      try { renderMaze(cv, parseMazeCode(m.code).parsed); } catch {}
-      const label = document.createElement("span");
-      label.textContent = m.map_name;
-      label.title = m.map_name;
-      const copyOne = document.createElement("button");
-      copyOne.type = "button";
-      copyOne.className = "tt-btn tt-btn-blue tt-btn-xs";
-      copyOne.textContent = t("copyCode");
-      copyOne.addEventListener("click", async () => {
-        if (await copyText(m.code, t("toastCopiedCode", m.map_name))) recordMazeCopy(m);
-      });
-      item.append(cv, label, copyOne);
-      shareBulkGrid.appendChild(item);
-    }
-
-    shareBulkMeta.textContent = `${list.length} • ${t("byAuthor", list[0].author_name)}`;
-    shareThreadText.rows = Math.min(9, list.length + 4);
-    shareThreadText.value = buildPackForumText(list);
-
-    try { window.history.replaceState(null, "", `?pack=${encodeURIComponent(list.map((m) => m.id).join(","))}`); } catch {}
+      const targetUrl = list.length > 1
+        ? `?pack=${encodeURIComponent(list.map((m) => m.id).join(","))}`
+        : `?maze=${encodeURIComponent(list[0].id)}`;
+      window.history.pushState({ detail: true }, "", targetUrl);
+    } catch {}
   }
 
-  shareModal.classList.remove("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
   if (justPublished) celebrateBurst();
 }
 
-document.getElementById("copyThreadPostBtn").addEventListener("click", () => {
-  if (!activeShareMazes.length) return;
-  copyText(shareThreadText.value, t("toastCopiedPost"));
+function closeMazePage({ pushHistory = true } = {}) {
+  if (!detailState) return;
+  detailState = null;
+  mazeDetailView.classList.add("hidden");
+  gallerySectionEl.classList.remove("hidden");
+  document.title = t("siteTitle");
+
+  if (pushHistory) {
+    try {
+      const url = getBaseSiteUrl();
+      if (activeAuthor) url.searchParams.set("author", activeAuthor);
+      window.history.pushState({}, "", url.pathname + url.search);
+    } catch {}
+  }
+
+  renderLatestSection();
+  renderGallery();
+}
+
+function makeStatBox(val, lbl, dataAttr = null) {
+  const box = document.createElement("div");
+  box.className = "detail-stat-card";
+  const v = document.createElement("div");
+  v.className = "detail-stat-val";
+  v.textContent = String(val);
+  if (dataAttr) v.setAttribute(dataAttr.name, dataAttr.val);
+  const l = document.createElement("div");
+  l.className = "detail-stat-lbl";
+  l.textContent = lbl;
+  box.append(v, l);
+  return box;
+}
+
+function renderDetailPage() {
+  if (!detailState || !detailState.mazes.length) return;
+  const { mazes, justPublished } = detailState;
+  const isMulti = mazes.length > 1;
+
+  detailCopyLinkBtn.textContent = isMulti ? t("copyPackLinkBtn") : t("copyLinkBtn");
+
+  if (!isMulti) {
+    const maze = mazes[0];
+    document.title = `${maze.map_name} — ${t("siteTitle")}`;
+    detailSingleWrap.classList.remove("hidden");
+    detailPackWrap.classList.add("hidden");
+
+    const ctx = detailCanvas.getContext("2d");
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, detailCanvas.width, detailCanvas.height);
+
+    let parsed = null;
+    try {
+      parsed = parseMazeCode(maze.code).parsed;
+      renderMaze(detailCanvas, parsed);
+    } catch {
+      ctx.fillStyle = "#98a2b8";
+      ctx.font = "bold 24px sans-serif";
+      ctx.fillText("Invalid maze preview", 28, 56);
+    }
+    detailState.parsedSingle = parsed;
+
+    detailTitle.textContent = maze.map_name;
+    detailCategory.textContent = maze.category === "Art / Fun" ? t("catArt") : maze.category;
+    detailAuthorBtn.textContent = t("byAuthor", maze.author_name);
+    detailTime.textContent = formatTimeAgo(maze.created_at);
+
+    detailStats.replaceChildren();
+    const w = parsed?.data?.tiles?.length || "?";
+    const h = parsed?.data?.tiles?.[0]?.length || "?";
+    const tanks = parsed?.data?.tankSpawns?.length || 0;
+    const crates = parsed?.data?.crateSpawns?.length || 0;
+    detailStats.append(
+      makeStatBox(`${w}×${h}`, t("statSizeLbl")),
+      makeStatBox(tanks, t("statTanksLbl")),
+      makeStatBox(crates, t("statCratesLbl")),
+      makeStatBox(maze.likes || 0, t("statLikesLbl"), { name: "data-stat-likes", val: maze.id }),
+      makeStatBox(maze.copies || 0, t("statCopiesLbl"), { name: "data-stat-copies", val: maze.id }),
+      makeStatBox(maze.category === "Art / Fun" ? t("catArt") : maze.category, t("statCatLbl"))
+    );
+
+    const liked = getIdSet(LIKED_KEY).has(maze.id);
+    const reported = getIdSet(REPORTED_KEY).has(maze.id);
+    detailLikeBtn.dataset.likeId = maze.id;
+    detailLikeBtn.classList.toggle("liked", liked);
+    detailLikeBtn.textContent = `♥ ${maze.likes || 0}`;
+    detailPngBtn.classList.toggle("hidden", !parsed);
+    detailJsonBtn.classList.toggle("hidden", !parsed);
+    detailFlagBtn.classList.toggle("reported", reported);
+    detailAdminDelBtn.classList.toggle("hidden", !adminSession);
+
+    // Forum post box SIRF publish karne ke baad dikhega
+    if (justPublished) {
+      detailPublishBanner.textContent = t("shareBannerOne");
+      detailThreadText.rows = 4;
+      detailThreadText.value = buildSingleForumText(maze, parsed);
+      detailPublishBox.classList.remove("hidden");
+    } else {
+      detailPublishBox.classList.add("hidden");
+    }
+  } else {
+    document.title = `${t("sharePackTitle", mazes.length)} — ${t("siteTitle")}`;
+    detailSingleWrap.classList.add("hidden");
+    detailPackWrap.classList.remove("hidden");
+
+    detailPackTitle.textContent = t("sharePackTitle", mazes.length);
+    detailPackMeta.textContent = t("byAuthor", mazes[0].author_name);
+    detailPackGrid.replaceChildren();
+    mazes.forEach((m, idx) => {
+      detailPackGrid.appendChild(buildMazeCard(m, { showTime: false, index: idx }));
+    });
+
+    if (justPublished) {
+      detailPublishBanner.textContent = t("shareBannerMany", mazes.length);
+      detailThreadText.rows = Math.min(9, mazes.length + 4);
+      detailThreadText.value = buildPackForumText(mazes);
+      detailPublishBox.classList.remove("hidden");
+    } else {
+      detailPublishBox.classList.add("hidden");
+    }
+  }
+}
+
+document.getElementById("backToGalleryBtn").addEventListener("click", () => closeMazePage({ pushHistory: true }));
+document.getElementById("brandHomeBtn").addEventListener("click", () => {
+  if (detailState) closeMazePage({ pushHistory: true });
+  else if (activeAuthor) setAuthorFilter("");
+  else window.scrollTo({ top: 0, behavior: "smooth" });
 });
 
-document.getElementById("copyDirectLinkBtn").addEventListener("click", () => {
-  if (!activeShareMazes.length) return;
-  const isMulti = activeShareMazes.length > 1;
-  const link = isMulti ? getPackDirectLink(activeShareMazes.map((m) => m.id)) : getMazeDirectLink(activeShareMazes[0].id);
+detailCopyLinkBtn.addEventListener("click", () => {
+  if (!detailState) return;
+  const isMulti = detailState.mazes.length > 1;
+  const link = isMulti
+    ? getPackDirectLink(detailState.mazes.map((m) => m.id))
+    : getMazeDirectLink(detailState.mazes[0].id);
   copyText(link, isMulti ? t("toastCopiedPack") : t("toastCopiedLink"));
 });
 
-openForumThreadBtn.addEventListener("click", async () => {
-  if (!activeShareMazes.length || !hasValidForumUrl()) return;
-  await copyText(shareThreadText.value, t("toastCopiedPost"));
-  window.open(FORUM_THREAD_URL.trim(), "_blank", "noopener");
+document.getElementById("copyAndOpenThreadBtn").addEventListener("click", async () => {
+  if (!detailState) return;
+  await copyText(detailThreadText.value, t("toastCopiedPost"));
+  window.open(FORUM_THREAD_URL, "_blank", "noopener");
 });
 
-document.getElementById("shareCopyCodeBtn").addEventListener("click", async () => {
-  if (!activeShareMazes.length) return;
-  const m = activeShareMazes[0];
+document.getElementById("copyThreadPostBtn").addEventListener("click", () => {
+  if (!detailState) return;
+  copyText(detailThreadText.value, t("toastCopiedPost"));
+});
+
+document.getElementById("copyDirectLinkBtn").addEventListener("click", () => {
+  if (!detailState) return;
+  const isMulti = detailState.mazes.length > 1;
+  const link = isMulti
+    ? getPackDirectLink(detailState.mazes.map((m) => m.id))
+    : getMazeDirectLink(detailState.mazes[0].id);
+  copyText(link, isMulti ? t("toastCopiedPack") : t("toastCopiedLink"));
+});
+
+detailAuthorBtn.addEventListener("click", () => {
+  if (!detailState?.mazes?.[0]) return;
+  setAuthorFilter(detailState.mazes[0].author_name);
+});
+
+document.getElementById("detailCopyCodeBtn").addEventListener("click", async () => {
+  const m = detailState?.mazes?.[0];
+  if (!m) return;
   if (await copyText(m.code, t("toastCopiedCode", m.map_name))) recordMazeCopy(m);
 });
 
-shareLikeBtn.addEventListener("click", () => {
-  if (!activeShareMazes.length) return;
-  handleLikeMaze(activeShareMazes[0], shareLikeBtn);
+detailLikeBtn.addEventListener("click", () => {
+  const m = detailState?.mazes?.[0];
+  if (m) handleLikeMaze(m, detailLikeBtn);
 });
 
-sharePngBtn.addEventListener("click", () => {
-  if (!activeShareMazes.length || !activeShareParsed) return;
-  downloadBrandedPng(activeShareMazes[0], activeShareParsed);
+detailPngBtn.addEventListener("click", () => {
+  const m = detailState?.mazes?.[0];
+  if (m && detailState.parsedSingle) downloadBrandedPng(m, detailState.parsedSingle);
 });
 
-shareJsonBtn.addEventListener("click", () => {
-  if (!activeShareMazes.length || !activeShareParsed) return;
-  downloadJsonFile(activeShareMazes[0], activeShareParsed);
+detailJsonBtn.addEventListener("click", () => {
+  const m = detailState?.mazes?.[0];
+  if (m && detailState.parsedSingle) downloadJsonFile(m, detailState.parsedSingle);
+});
+
+detailFlagBtn.addEventListener("click", () => {
+  const m = detailState?.mazes?.[0];
+  if (m) openReportModal(m);
+});
+
+detailAdminDelBtn.addEventListener("click", async () => {
+  const m = detailState?.mazes?.[0];
+  if (!m) return;
+  const deleted = await deleteMazeAsAdmin(m);
+  if (deleted) closeMazePage({ pushHistory: true });
+});
+
+// Browser Back / Forward navigation support
+window.addEventListener("popstate", () => {
+  const params = new URLSearchParams(window.location.search);
+  const packParam = params.get("pack");
+  const singleId = params.get("maze");
+  activeAuthor = (params.get("author") || "").trim();
+
+  if (packParam) {
+    const ids = packParam.split(",").map((s) => s.trim()).filter(Boolean);
+    const byId = new Map(allMazes.map((m) => [String(m.id), m]));
+    const foundPack = ids.map((id) => byId.get(id)).filter(Boolean);
+    if (foundPack.length) {
+      openMazePage(foundPack, { justPublished: false, pushHistory: false });
+      return;
+    }
+  } else if (singleId) {
+    const found = allMazes.find((m) => String(m.id) === singleId);
+    if (found) {
+      openMazePage([found], { justPublished: false, pushHistory: false });
+      return;
+    }
+  }
+
+  closeMazePage({ pushHistory: false });
 });
 
 // === ADMIN ACTIONS ===
 async function deleteMazeAsAdmin(maze) {
-  if (!adminSession) return;
-  if (!confirm(`Delete "${maze.map_name}" by ${maze.author_name}? This cannot be undone.`)) return;
+  if (!adminSession) return false;
+  if (!confirm(`Delete "${maze.map_name}" by ${maze.author_name}? This cannot be undone.`)) return false;
 
   const { error } = await db.from("mazes").delete().eq("id", maze.id);
   if (error) {
     showToast("Delete failed: check Admin RLS policy", true);
     console.error(error);
-    return;
+    return false;
   }
   showToast(`Deleted "${maze.map_name}"`);
   await loadMazes();
   await loadReports();
+  return true;
 }
 
 async function dismissReportsForMaze(mazeId) {
@@ -1588,6 +1734,8 @@ function renderReportsSection() {
 
     const thumb = document.createElement("div");
     thumb.className = "report-thumb";
+    thumb.style.cursor = "pointer";
+    thumb.addEventListener("click", () => openMazePage([maze]));
     const canvas = document.createElement("canvas");
     canvas.width = 320;
     canvas.height = 200;
@@ -1652,8 +1800,11 @@ function updateAdminUI() {
   }
 
   renderReportsSection();
-  renderLatestSection();
-  renderGallery();
+  if (detailState) renderDetailPage();
+  else {
+    renderLatestSection();
+    renderGallery();
+  }
 }
 
 // === CARD BUILDER ===
@@ -1666,7 +1817,7 @@ function buildMazeCard(maze, { showTime = false, index = 0 } = {}) {
 
   const canvasWrap = document.createElement("div");
   canvasWrap.className = "card-canvas-wrap";
-  canvasWrap.addEventListener("click", () => openShareModalForMazes([maze]));
+  canvasWrap.addEventListener("click", () => openMazePage([maze]));
 
   const canvas = document.createElement("canvas");
   canvas.width = 640;
@@ -1708,6 +1859,7 @@ function buildMazeCard(maze, { showTime = false, index = 0 } = {}) {
   h3.className = "card-title";
   h3.textContent = maze.map_name;
   h3.title = maze.map_name;
+  h3.addEventListener("click", () => openMazePage([maze]));
   const badge = document.createElement("span");
   badge.className = "badge";
   badge.textContent = maze.category === "Art / Fun" ? t("catArt") : maze.category;
@@ -1724,7 +1876,6 @@ function buildMazeCard(maze, { showTime = false, index = 0 } = {}) {
   dimsSpan.textContent = sizeInfo;
   meta.append(authorBtn, dimsSpan);
 
-  // Row 1: Primary (Like + Copy Code)
   const mainActions = document.createElement("div");
   mainActions.className = "card-actions-main";
 
@@ -1740,14 +1891,11 @@ function buildMazeCard(maze, { showTime = false, index = 0 } = {}) {
   copyBtn.className = "tt-btn tt-btn-blue tt-btn-sm tt-shine btn-grow";
   copyBtn.textContent = t("copyCode");
   copyBtn.addEventListener("click", async () => {
-    if (await copyText(maze.code, t("toastCopiedCode", maze.map_name))) {
-      recordMazeCopy(maze);
-    }
+    if (await copyText(maze.code, t("toastCopiedCode", maze.map_name))) recordMazeCopy(maze);
   });
 
   mainActions.append(likeBtn, copyBtn);
 
-  // Row 2: Utility (Share Link, Branded PNG, .JSON, Report Flag)
   const subActions = document.createElement("div");
   subActions.className = "card-actions-sub";
 
@@ -1755,7 +1903,7 @@ function buildMazeCard(maze, { showTime = false, index = 0 } = {}) {
   shareBtn.type = "button";
   shareBtn.className = "tt-btn tt-btn-grey tt-btn-xs";
   shareBtn.textContent = `🔗 ${t("shareBtn")}`;
-  shareBtn.addEventListener("click", () => openShareModalForMazes([maze]));
+  shareBtn.addEventListener("click", () => copyText(getMazeDirectLink(maze.id), t("toastCopiedLink")));
   subActions.appendChild(shareBtn);
 
   if (parsedMaze) {
@@ -1802,9 +1950,7 @@ function buildMazeCard(maze, { showTime = false, index = 0 } = {}) {
 
 // === NUMBERED PAGINATION ===
 function getPageNumbers(cur, total) {
-  if (total <= 7) {
-    return Array.from({ length: total }, (_, i) => i + 1);
-  }
+  if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
   const pages = [1];
   const start = Math.max(2, cur - 1);
   const end = Math.min(total - 1, cur + 1);
@@ -1828,7 +1974,7 @@ function renderPagination(totalItems) {
   const goPage = (p) => {
     currentPage = Math.max(1, Math.min(totalPages, p));
     renderGallery();
-    document.getElementById("gallerySection").scrollIntoView({ behavior: "smooth" });
+    gallerySectionEl.scrollIntoView({ behavior: "smooth" });
   };
 
   const prev = document.createElement("button");
@@ -1898,7 +2044,7 @@ function showSkeletons() {
 
 async function loadMazes() {
   const status = document.getElementById("statusMsg");
-  showSkeletons();
+  if (!detailState) showSkeletons();
 
   const { data, error } = await db
     .from("mazes")
@@ -1916,18 +2062,19 @@ async function loadMazes() {
   allMazes = data || [];
   rebuildExistingHashMap();
   updateHeaderStats();
-  renderLatestSection();
-  renderGallery();
+  if (!detailState) {
+    renderLatestSection();
+    renderGallery();
+  }
   if (adminSession) renderReportsSection();
 }
 
 function renderLatestSection() {
-  const latestSection = document.getElementById("latestSection");
   const latestGrid = document.getElementById("latestGrid");
   const q = document.getElementById("searchInput").value.trim();
 
-  if (allMazes.length === 0 || q || activeCategory !== "ALL" || activeAuthor) {
-    latestSection.classList.add("hidden");
+  if (detailState || allMazes.length === 0 || q || activeCategory !== "ALL" || activeAuthor) {
+    latestSectionEl.classList.add("hidden");
     return;
   }
 
@@ -1939,10 +2086,11 @@ function renderLatestSection() {
   newest.forEach((maze, idx) => {
     latestGrid.appendChild(buildMazeCard(maze, { showTime: true, index: idx }));
   });
-  latestSection.classList.remove("hidden");
+  latestSectionEl.classList.remove("hidden");
 }
 
 function renderGallery() {
+  if (detailState) return;
   const gallery = document.getElementById("gallery");
   const status = document.getElementById("statusMsg");
   const countEl = document.getElementById("resultsCount");
@@ -2022,43 +2170,28 @@ document.getElementById("clearAuthorFilterBtn").addEventListener("click", () => 
 
 document.getElementById("viewAllLatestBtn").addEventListener("click", () => {
   setSortMode("newest");
-  document.getElementById("gallerySection").scrollIntoView({ behavior: "smooth" });
+  gallerySectionEl.scrollIntoView({ behavior: "smooth" });
 });
 
-// === MODALS (SUBMIT, SHARE, REPORT, ADMIN) ===
+// === MODALS (SUBMIT, REPORT, ADMIN) ===
 const submitModal = document.getElementById("submitModal");
 const reportModal = document.getElementById("reportModal");
 const adminModal = document.getElementById("adminModal");
 
 function closeAllModals() {
   if (isPublishing) return;
-  const wasShareOpen = !shareModal.classList.contains("hidden");
   submitModal.classList.add("hidden");
-  shareModal.classList.add("hidden");
   reportModal.classList.add("hidden");
   adminModal.classList.add("hidden");
   pendingReportMaze = null;
-  activeShareMazes = [];
-  activeShareParsed = null;
-
-  const params = new URLSearchParams(window.location.search);
-  if (wasShareOpen && (params.has("maze") || params.has("pack"))) {
-    try {
-      const url = getBaseSiteUrl();
-      if (activeAuthor) url.searchParams.set("author", activeAuthor);
-      window.history.replaceState(null, "", url.pathname + url.search);
-    } catch {}
-  }
 }
 
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAllModals(); });
-[submitModal, shareModal, reportModal, adminModal].forEach((m) => {
+[submitModal, reportModal, adminModal].forEach((m) => {
   m.addEventListener("click", (e) => { if (e.target === m) closeAllModals(); });
 });
 
-document.getElementById("closeShareBtn").addEventListener("click", closeAllModals);
-
-// === SUBMIT SINGLE / MULTI-MAP MODAL WITH DUPLICATE CHECK ===
+// === SUBMIT SINGLE / MULTI-MAP MODAL (CLEAN UNTIL USER INPUT) ===
 const dropzone = document.getElementById("dropzone");
 const bulkFileInput = document.getElementById("bulkFileInput");
 const codeInput = document.getElementById("codeInput");
@@ -2089,7 +2222,7 @@ viewDupBtn.addEventListener("click", () => {
   const target = duplicatePreviewMaze;
   if (!target) return;
   closeAllModals();
-  openShareModalForMazes([target], { justPublished: false });
+  openMazePage([target], { justPublished: false });
 });
 
 function loadSavedIgn() {
@@ -2123,24 +2256,27 @@ function resetSubmitModal() {
   bulkProgressWrap.classList.add("hidden");
   bulkProgressFill.style.width = "0%";
   clearCanvas(previewCanvas);
-  previewHint.textContent = t("previewHintEmpty");
   renderSubmitState(0, 0);
 }
 
 function renderSubmitState(skipped = 0, dupCount = 0) {
   const count = pendingEntries.length;
 
+  // Input aane se pehle koi extra details / empty form nahi dikhega
   if (count === 0) {
     detectedBar.classList.add("hidden");
-    singleFields.classList.remove("hidden");
+    singleFields.classList.add("hidden");
     bulkFields.classList.add("hidden");
+    submitBtn.classList.add("hidden");
     clearCanvas(previewCanvas);
-    previewHint.textContent = skipped > 0 ? t("previewHintBad") : t("previewHintEmpty");
-    submitBtn.textContent = t("publishOne");
+    if (skipped > 0 && dupBanner.classList.contains("hidden")) {
+      formError.textContent = t("previewHintBad");
+    }
     return;
   }
 
   detectedBar.classList.remove("hidden");
+  submitBtn.classList.remove("hidden");
   detectedCount.textContent = t("detectedReady", count, dupCount, skipped);
 
   if (count === 1) {
@@ -2338,18 +2474,8 @@ document.getElementById("submitForm").addEventListener("submit", async (e) => {
 
   if (pendingEntries.length === 0) {
     if (!dupBanner.classList.contains("hidden")) return;
-    const val = codeInput.value.trim();
-    if (!val) {
-      formError.textContent = t("errNoInput");
-      codeInput.focus();
-      return;
-    }
-    const res = parseBulkMazeInput(val);
-    mergeParsedEntries(res.items, res.skipped, true);
-    if (pendingEntries.length === 0) {
-      if (dupBanner.classList.contains("hidden")) formError.textContent = t("errNoValid");
-      return;
-    }
+    formError.textContent = t("errNoInput");
+    return;
   }
 
   const isMulti = pendingEntries.length > 1;
@@ -2407,7 +2533,6 @@ document.getElementById("submitForm").addEventListener("submit", async (e) => {
       const { data, error } = await db.from("mazes").insert(chunk).select();
       if (error) {
         if (error.code === "23505") {
-          // Fallback row-by-row if a duplicate slipped into a multi-row chunk
           for (const singleRow of chunk) {
             const singleRes = await db.from("mazes").insert(singleRow).select().single();
             if (singleRes.error) {
@@ -2431,8 +2556,8 @@ document.getElementById("submitForm").addEventListener("submit", async (e) => {
   } catch (err) {
     console.error(err);
     formError.textContent = inserted.length
-      ? `Uploaded ${inserted.length}/${rows.length}, then hit an error.`
-      : "Failed to publish. Check your inputs or Supabase SQL update.";
+      ? `Uploaded ${inserted.length}/${rows.length}, then failed: ${err?.message || "Error"}`
+      : `Failed: ${err?.message || "Check inputs or Supabase config."}`;
     isPublishing = false;
     submitBtn.disabled = false;
     submitBtn.textContent = isMulti ? t("publishMany", pendingEntries.length) : t("publishOne");
@@ -2456,7 +2581,7 @@ document.getElementById("submitForm").addEventListener("submit", async (e) => {
   await loadMazes();
 
   if (inserted.length > 0) {
-    openShareModalForMazes(inserted, { justPublished: true });
+    openMazePage(inserted, { justPublished: true });
   }
 });
 
@@ -2510,8 +2635,11 @@ document.getElementById("reportForm").addEventListener("submit", async (e) => {
 
   closeAllModals();
   showToast(t("toastReportSent"));
-  renderLatestSection();
-  renderGallery();
+  if (detailState) renderDetailPage();
+  else {
+    renderLatestSection();
+    renderGallery();
+  }
   if (adminSession) loadReports();
 });
 
@@ -2595,11 +2723,11 @@ async function init() {
     const ids = packParam.split(",").map((s) => s.trim()).filter(Boolean);
     const byId = new Map(allMazes.map((m) => [String(m.id), m]));
     const foundPack = ids.map((id) => byId.get(id)).filter(Boolean);
-    if (foundPack.length) openShareModalForMazes(foundPack, { justPublished: false });
+    if (foundPack.length) openMazePage(foundPack, { justPublished: false, pushHistory: false });
     else showToast("Maze pack not found or was removed.", true);
   } else if (singleId) {
     const found = allMazes.find((m) => String(m.id) === singleId);
-    if (found) openShareModalForMazes([found], { justPublished: false });
+    if (found) openMazePage([found], { justPublished: false, pushHistory: false });
     else showToast("Maze link not found or was removed.", true);
   }
 }
