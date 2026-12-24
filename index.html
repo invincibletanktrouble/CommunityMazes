@@ -4,38 +4,48 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TankTrouble Community Maze Gallery</title>
-  <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="./style.css?v=5" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+  </div>
+
   <header class="topbar">
+    <div class="topbar-accent" aria-hidden="true"></div>
     <div class="topbar-inner">
       <div class="brand">
         <div class="brand-logo" aria-hidden="true">
-          <svg viewBox="0 0 40 40" width="34" height="34">
-            <rect x="7" y="13" width="26" height="20" rx="4" fill="#3a96ec" stroke="#11477f" stroke-width="2.5"/>
+          <svg viewBox="0 0 40 40" width="30" height="30">
             <rect x="4" y="11" width="6" height="24" rx="2" fill="#2c343e" stroke="#11161d" stroke-width="2"/>
             <rect x="30" y="11" width="6" height="24" rx="2" fill="#2c343e" stroke="#11161d" stroke-width="2"/>
-            <circle cx="20" cy="23" r="6" fill="#6cb4ff" stroke="#11477f" stroke-width="2"/>
-            <rect x="17.5" y="4" width="5" height="16" rx="2" fill="#9bc5ff" stroke="#11477f" stroke-width="2"/>
+            <rect x="8" y="13" width="24" height="20" rx="4" fill="#3a96ec" stroke="#11477f" stroke-width="2.2"/>
+            <circle cx="20" cy="23" r="5.5" fill="#6cb4ff" stroke="#11477f" stroke-width="2"/>
+            <rect x="17.5" y="4" width="5" height="15" rx="2" fill="#9bc5ff" stroke="#11477f" stroke-width="2"/>
           </svg>
         </div>
         <div>
-          <h1>TankTrouble Maze Gallery</h1>
+          <h1 id="navTitle">TankTrouble Maze Gallery</h1>
           <div class="brand-sub">
-            <span>Community Custom Maps</span>
-            <span class="dot">•</span>
             <span id="statMazes">0 Mazes</span>
             <span class="dot">•</span>
             <span id="statLikes">0 Likes</span>
+            <span class="dot">•</span>
+            <span id="statCopies">0 Copies</span>
           </div>
         </div>
       </div>
 
       <div class="header-actions">
-        <button id="themeToggleBtn" class="tt-btn tt-btn-grey" type="button" title="Toggle Dark / Light Theme">☀ Light</button>
-        <a class="tt-btn tt-btn-blue" href="https://github.com/invincibletanktrouble/TankTroubleMazeImportExport" target="_blank" rel="noopener">Get Extension</a>
-        <button id="openSubmitBtn" class="tt-btn tt-btn-green" type="button">+ Submit Maze</button>
+        <div class="lang-wrap">
+          <button id="langBtn" class="tt-btn tt-btn-grey tt-btn-sm" type="button" aria-haspopup="menu" aria-expanded="false">EN ▾</button>
+          <div id="langMenu" class="lang-menu hidden" role="menu"></div>
+        </div>
+        <button id="themeToggleBtn" class="tt-btn tt-btn-grey tt-btn-sm" type="button">☀ Light</button>
+        <a id="getExtBtn" class="tt-btn tt-btn-blue tt-btn-sm tt-shine" href="https://github.com/invincibletanktrouble/TankTroubleMazeImportExport" target="_blank" rel="noopener">Get Extension</a>
+        <button id="openSubmitBtn" class="tt-btn tt-btn-green tt-btn-sm tt-shine" type="button">+ Submit Maze</button>
       </div>
     </div>
   </header>
@@ -58,7 +68,7 @@
       <div class="section-head">
         <div class="section-title-wrap">
           <span class="report-badge">MODERATION</span>
-          <h2>Reported Mazes</h2>
+          <h2 id="reportsHeading">Reported Mazes</h2>
           <span id="reportsCount" class="count-pill">0</span>
         </div>
         <button id="refreshReportsBtn" class="tt-btn tt-btn-grey tt-btn-sm" type="button">Refresh</button>
@@ -70,10 +80,10 @@
     <section id="latestSection" class="section-box latest-box hidden">
       <div class="section-head">
         <div class="section-title-wrap">
-          <span class="live-badge">NEW</span>
-          <h2>Latest Mazes</h2>
+          <span class="live-badge"><span class="pulse-dot"></span>NEW</span>
+          <h2 id="latestHeading">Latest Mazes</h2>
         </div>
-        <button id="viewAllLatestBtn" class="tt-btn tt-btn-grey tt-btn-sm" type="button">View All Newest ↓</button>
+        <button id="viewAllLatestBtn" class="tt-btn tt-btn-grey tt-btn-sm" type="button">View All ↓</button>
       </div>
       <div id="latestGrid" class="latest-grid"></div>
     </section>
@@ -82,17 +92,19 @@
     <section id="gallerySection" class="section-box">
       <div class="section-head">
         <div class="section-title-wrap">
-          <h2>Community Mazes</h2>
+          <h2 id="galleryHeading">Community Mazes</h2>
           <span id="resultsCount" class="count-pill">0</span>
         </div>
-        <select id="sortSelect" class="tt-select sort-select" aria-label="Sort mazes">
-          <option value="likes">Most Liked</option>
-          <option value="newest">Newest First</option>
-        </select>
+
+        <div id="sortToggle" class="sort-toggle" role="group" aria-label="Sort mazes">
+          <button class="sort-btn active" data-sort="trending" type="button">Trending</button>
+          <button class="sort-btn" data-sort="likes" type="button">Most Liked</button>
+          <button class="sort-btn" data-sort="newest" type="button">Newest</button>
+        </div>
       </div>
 
       <div class="toolbar">
-        <input id="searchInput" class="tt-input" type="search" placeholder="Search by map name or player..." />
+        <input id="searchInput" class="tt-input search-input" type="search" placeholder="Search map name or player..." />
         <div id="categoryPills" class="pill-group" role="tablist" aria-label="Filter by category">
           <button class="tt-pill active" data-cat="ALL" type="button">All</button>
           <button class="tt-pill" data-cat="2P" type="button">2P</button>
@@ -103,62 +115,107 @@
         </div>
       </div>
 
-      <div id="statusMsg" class="status-msg">Loading mazes...</div>
+      <div id="authorFilterBar" class="author-filter-bar hidden">
+        <span id="authorFilterLabel"></span>
+        <button id="clearAuthorFilterBtn" class="tt-btn tt-btn-grey tt-btn-sm" type="button">✕ Clear</button>
+      </div>
+
+      <div id="statusMsg" class="status-msg hidden"></div>
       <div id="gallery" class="gallery"></div>
+      <nav id="paginationBar" class="pagination hidden" aria-label="Gallery pagination"></nav>
     </section>
   </main>
 
   <footer class="footer">
-    <span>TankTrouble Community Maze Gallery</span>
+    <span id="footerBrand">TankTrouble Community Maze Gallery</span>
     <span>•</span>
-    <a href="https://github.com/invincibletanktrouble/TankTroubleMazeImportExport" target="_blank" rel="noopener">Maze Import/Export by Invincible</a>
+    <a id="footerExtLink" href="https://github.com/invincibletanktrouble/TankTroubleMazeImportExport" target="_blank" rel="noopener">Maze Import/Export by Invincible</a>
     <span>•</span>
     <button id="adminEntryBtn" class="footer-link-btn" type="button">Admin Login</button>
   </footer>
 
-  <!-- Submit Maze Modal -->
+  <!-- Submit Single / Multiple Mazes Modal -->
   <div id="submitModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-card">
+    <div class="modal-card modal-lg">
       <div class="modal-header">
-        <h2 id="modalTitle">Submit a Custom Maze</h2>
+        <h2 id="modalTitle">Submit Custom Maze(s)</h2>
         <button id="closeModalBtn" class="tt-btn tt-btn-red tt-close-btn" type="button" aria-label="Close">✕</button>
       </div>
 
-      <form id="submitForm" class="modal-body">
-        <label>
-          TTMAZE1 Share Code
-          <textarea id="codeInput" class="tt-textarea" rows="4" placeholder="Paste TTMAZE1:... code from the extension (auto-fills name & preview)" required></textarea>
-        </label>
-
-        <div class="preview-tray">
-          <canvas id="previewCanvas" width="640" height="400"></canvas>
-          <span id="previewHint">Paste a valid TTMAZE1 code to see live preview</span>
-        </div>
-
-        <div class="row-2">
-          <label>
-            Map Name
-            <input id="mapNameInput" class="tt-input" type="text" maxlength="40" placeholder="e.g. Omni-Man" required />
-          </label>
-          <label>
-            Your Name (IGN)
-            <input id="authorInput" class="tt-input" type="text" maxlength="25" placeholder="e.g. Invincible" required />
-          </label>
+      <form id="submitForm" class="modal-body" novalidate>
+        <div id="dropzone" class="dropzone" role="button" tabindex="0">
+          <div class="dropzone-text">
+            <strong id="dropzoneTitle">Drop .JSON / .TXT files here</strong>
+            <span id="dropzoneSub">Supports 1 maze, multiple files, library packs, or multi-line TTMAZE1 codes</span>
+          </div>
+          <button id="chooseFilesBtn" class="tt-btn tt-btn-grey tt-btn-sm" type="button">Choose Files</button>
+          <input id="bulkFileInput" type="file" multiple accept=".json,.txt,application/json,text/plain" hidden />
         </div>
 
         <label>
-          Category
-          <select id="categoryInput" class="tt-select" required>
-            <option value="2P">2P</option>
-            <option value="4P">4P</option>
-            <option value="6P">6P</option>
-            <option value="8P">8P</option>
-            <option value="Art / Fun">Art / Fun</option>
-          </select>
+          <span id="codeLabelText">Paste Single or Multiple TTMAZE1 Codes / JSON</span>
+          <textarea id="codeInput" class="tt-textarea" rows="3" placeholder="Paste 1 code, multiple TTMAZE1:... codes (one per line), or a JSON pack..."></textarea>
         </label>
+
+        <div id="dupBanner" class="dup-banner hidden">
+          <span id="dupText"></span>
+          <button id="viewDupBtn" class="tt-btn tt-btn-amber tt-btn-sm" type="button">View Existing</button>
+        </div>
+
+        <div id="detectedBar" class="detected-bar hidden">
+          <span id="detectedCount" class="detected-pill">0 mazes ready</span>
+          <button id="clearBatchBtn" class="tt-btn tt-btn-grey tt-btn-sm" type="button">Clear All</button>
+        </div>
+
+        <!-- Single Map View -->
+        <div id="singleFields" class="submit-section">
+          <div class="preview-tray">
+            <canvas id="previewCanvas" width="640" height="400"></canvas>
+            <span id="previewHint">Paste a code or drop files above to preview</span>
+          </div>
+
+          <div class="row-2">
+            <label>
+              <span id="mapNameLabel">Map Name</span>
+              <input id="mapNameInput" class="tt-input" type="text" maxlength="40" placeholder="e.g. Omni-Man" />
+            </label>
+            <label>
+              <span id="authorLabel">Your Name (IGN)</span>
+              <input id="authorInput" class="tt-input" type="text" maxlength="25" placeholder="e.g. Invincible" />
+            </label>
+          </div>
+
+          <label>
+            <span id="categoryLabel">Category</span>
+            <select id="categoryInput" class="tt-select">
+              <option value="2P">2P</option>
+              <option value="4P">4P</option>
+              <option value="6P">6P</option>
+              <option value="8P">8P</option>
+              <option value="Art / Fun">Art / Fun</option>
+            </select>
+          </label>
+        </div>
+
+        <!-- Multi-Map Bulk View -->
+        <div id="bulkFields" class="submit-section hidden">
+          <label>
+            <span id="bulkAuthorLabel">Your Name (IGN for all maps in this batch)</span>
+            <input id="bulkAuthorInput" class="tt-input" type="text" maxlength="25" placeholder="e.g. Invincible" />
+          </label>
+
+          <div id="bulkGrid" class="bulk-grid"></div>
+
+          <div id="bulkProgressWrap" class="progress-wrap hidden">
+            <div class="progress-track">
+              <div id="bulkProgressFill" class="progress-fill"></div>
+            </div>
+            <span id="bulkProgressText" class="progress-text">Publishing...</span>
+          </div>
+        </div>
 
         <div id="formError" class="form-error"></div>
-        <button id="submitBtn" type="submit" class="tt-btn tt-btn-green full-width">Publish Maze</button>
+        <button id="submitBtn" type="submit" class="tt-btn tt-btn-green tt-shine full-width">Publish Maze</button>
       </form>
     </div>
   </div>
@@ -172,28 +229,34 @@
       </div>
 
       <div class="modal-body">
-        <div id="shareSuccessBanner" class="success-banner hidden">
-          Maze published! Copy the post below and paste it in the TankTrouble forum thread to share & confirm.
-        </div>
+        <div id="shareSuccessBanner" class="success-banner hidden"></div>
 
-        <div class="preview-tray">
+        <div id="shareSinglePreview" class="preview-tray">
           <canvas id="shareCanvas" width="640" height="400"></canvas>
           <div id="shareMeta" class="share-meta"></div>
         </div>
 
+        <div id="shareBulkPreview" class="hidden">
+          <div id="shareBulkGrid" class="share-bulk-grid"></div>
+          <div id="shareBulkMeta" class="share-meta"></div>
+        </div>
+
         <label>
-          Forum Thread Post (Ready to paste)
-          <textarea id="shareThreadText" class="tt-textarea share-textarea" rows="4" readonly></textarea>
+          <span id="forumPostLabel">Forum Thread Post (Ready to paste)</span>
+          <textarea id="shareThreadText" class="tt-textarea share-textarea" rows="5" readonly></textarea>
         </label>
 
         <div class="share-btn-grid">
-          <button id="copyThreadPostBtn" class="tt-btn tt-btn-green" type="button">Copy for Thread</button>
-          <button id="copyDirectLinkBtn" class="tt-btn tt-btn-blue" type="button">Copy Link Only</button>
+          <button id="copyThreadPostBtn" class="tt-btn tt-btn-green tt-shine" type="button">Copy for Thread</button>
+          <button id="copyDirectLinkBtn" class="tt-btn tt-btn-blue tt-shine" type="button">Copy Link Only</button>
         </div>
 
-        <div class="share-secondary-row">
+        <button id="openForumThreadBtn" class="tt-btn tt-btn-amber tt-shine full-width hidden" type="button">Copy &amp; Open Forum Thread ↗</button>
+
+        <div id="shareSecondaryRow" class="share-secondary-row">
           <button id="shareLikeBtn" class="tt-btn tt-btn-grey tt-btn-sm tt-btn-like" type="button">♥ 0</button>
-          <button id="shareCopyCodeBtn" class="tt-btn tt-btn-blue tt-btn-sm btn-grow" type="button">Copy TTMAZE1 Code</button>
+          <button id="shareCopyCodeBtn" class="tt-btn tt-btn-blue tt-btn-sm btn-grow" type="button">Copy Code</button>
+          <button id="sharePngBtn" class="tt-btn tt-btn-grey tt-btn-sm" type="button">PNG</button>
           <button id="shareJsonBtn" class="tt-btn tt-btn-grey tt-btn-sm" type="button">.JSON</button>
         </div>
       </div>
@@ -209,10 +272,10 @@
       </div>
 
       <form id="reportForm" class="modal-body">
-        <div class="report-target">Reporting: <strong id="reportMazeName"></strong></div>
+        <div class="report-target"><span id="reportingPrefix">Reporting:</span> <strong id="reportMazeName"></strong></div>
 
         <label>
-          Reason
+          <span id="reasonLabel">Reason</span>
           <select id="reportReason" class="tt-select" required>
             <option value="Inappropriate / NSFW design">Inappropriate / NSFW design</option>
             <option value="Offensive map or player name">Offensive map or player name</option>
@@ -223,12 +286,12 @@
         </label>
 
         <label>
-          Extra details (optional)
+          <span id="reportNoteLabel">Extra details (optional)</span>
           <input id="reportNote" class="tt-input" type="text" maxlength="160" placeholder="Short note for admin..." />
         </label>
 
         <div id="reportError" class="form-error"></div>
-        <button id="reportSubmitBtn" type="submit" class="tt-btn tt-btn-red full-width">Submit Report</button>
+        <button id="reportSubmitBtn" type="submit" class="tt-btn tt-btn-red tt-shine full-width">Submit Report</button>
       </form>
     </div>
   </div>
@@ -243,20 +306,21 @@
 
       <form id="adminForm" class="modal-body">
         <label>
-          Admin Email
+          <span id="adminEmailLbl">Admin Email</span>
           <input id="adminEmail" class="tt-input" type="email" autocomplete="username" placeholder="admin@example.com" required />
         </label>
         <label>
-          Password
+          <span id="adminPassLbl">Password</span>
           <input id="adminPassword" class="tt-input" type="password" autocomplete="current-password" placeholder="••••••••" required />
         </label>
         <div id="adminError" class="form-error"></div>
-        <button id="adminSubmitBtn" type="submit" class="tt-btn tt-btn-blue full-width">Sign In</button>
+        <button id="adminSubmitBtn" type="submit" class="tt-btn tt-btn-blue tt-shine full-width">Sign In</button>
       </form>
     </div>
   </div>
 
+  <div id="confettiLayer" class="confetti-layer" aria-hidden="true"></div>
   <div id="toast" class="toast hidden"></div>
-  <script src="./app.js"></script>
+  <script src="./app.js?v=5"></script>
 </body>
 </html>
