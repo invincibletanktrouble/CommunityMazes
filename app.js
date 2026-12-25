@@ -29,6 +29,7 @@ const LATEST_LIMIT = 5;
 const LATEST_MIN_TOTAL = 6;
 const PAGE_SIZE = 20;
 const MAX_BATCH_SIZE = 50;
+const SHOW_HEADER_ENGAGEMENT = false; // Header me sirf "32 Mazes" dikhega
 const CATEGORIES = ["2P", "4P", "6P", "8P", "Art / Fun"];
 
 // === 3. MULTI-LANGUAGE UI (EN / 中文 / VI / RU) ===
@@ -75,6 +76,8 @@ const I18N = {
     jsonBtn: ".JSON",
     byAuthor: (a) => `by ${a}`,
     deleteAdmin: "Delete Maze (Admin)",
+    editAdminBtn: "Edit Author",
+    copyAdminLineBtn: "Copy Line",
     statSizeLbl: "Size",
     statTanksLbl: "Tanks",
     statCratesLbl: "Crates",
@@ -119,12 +122,6 @@ const I18N = {
     dupAllSkipped: (n) => `All ${n} maze(s) are already in the gallery.`,
     viewExisting: "View Existing",
     sharePackTitle: (n) => `Maze Pack (${n})`,
-    shareBannerOne: "Maze published! Copy the confirmation post below and paste it in the TankTrouble forum thread.",
-    shareBannerMany: (n) => `${n} maps published! Copy the post below and paste it in the TankTrouble forum thread.`,
-    forumPostLabel: "Forum Thread Post (Ready to paste)",
-    copyThreadBtn: "Copy for Thread",
-    copyLinkOnlyBtn: "Copy Link Only",
-    openThreadBtn: "Copy & Go to Thread ↗",
     reportTitle: "Report Maze",
     reportingPrefix: "Reporting:",
     reasonLabel: "Reason",
@@ -135,9 +132,9 @@ const I18N = {
     adminPassLbl: "Password",
     signInBtn: "Sign In",
     toastCopiedCode: (n) => `Copied "${n}" code!`,
-    toastCopiedPost: "Copied forum post! Paste it in the thread.",
-    toastCopiedLink: "Maze link copied!",
-    toastCopiedPack: "Pack link copied!",
+    toastCopiedAdminLine: "Copied: Name By Author | Link!",
+    toastCopiedLink: "Short maze link copied!",
+    toastCopiedPack: "Short pack link copied!",
     toastPngDone: (n) => `Downloaded ${n}.png`,
     toastJsonDone: (n) => `Downloaded ${n}.json`,
     toastAlreadyLiked: "Already liked this maze!",
@@ -190,6 +187,8 @@ const I18N = {
     jsonBtn: ".JSON",
     byAuthor: (a) => `作者：${a}`,
     deleteAdmin: "删除地图（管理员）",
+    editAdminBtn: "编辑作者",
+    copyAdminLineBtn: "复制信息",
     statSizeLbl: "尺寸",
     statTanksLbl: "坦克",
     statCratesLbl: "武器箱",
@@ -234,12 +233,6 @@ const I18N = {
     dupAllSkipped: (n) => `这 ${n} 张地图都已存在于广场中。`,
     viewExisting: "查看已有地图",
     sharePackTitle: (n) => `地图合集（${n} 张）`,
-    shareBannerOne: "地图已发布！复制下方内容并粘贴到 TankTrouble 论坛帖子确认。",
-    shareBannerMany: (n) => `已发布 ${n} 张地图！复制下方内容粘贴到论坛帖子吧。`,
-    forumPostLabel: "论坛发帖内容（可直接粘贴）",
-    copyThreadBtn: "复制发帖内容",
-    copyLinkOnlyBtn: "仅复制链接",
-    openThreadBtn: "复制并前往论坛帖子 ↗",
     reportTitle: "举报地图",
     reportingPrefix: "正在举报：",
     reasonLabel: "原因",
@@ -250,9 +243,9 @@ const I18N = {
     adminPassLbl: "密码",
     signInBtn: "登录",
     toastCopiedCode: (n) => `已复制「${n}」分享码！`,
-    toastCopiedPost: "已复制论坛内容！去帖子粘贴吧。",
-    toastCopiedLink: "地图链接已复制！",
-    toastCopiedPack: "合集链接已复制！",
+    toastCopiedAdminLine: "已复制名称、作者和短链接！",
+    toastCopiedLink: "短链接已复制！",
+    toastCopiedPack: "合集短链接已复制！",
     toastPngDone: (n) => `已下载 ${n}.png`,
     toastJsonDone: (n) => `已下载 ${n}.json`,
     toastAlreadyLiked: "你已经点过赞了！",
@@ -305,6 +298,8 @@ const I18N = {
     jsonBtn: ".JSON",
     byAuthor: (a) => `bởi ${a}`,
     deleteAdmin: "Xóa Map (Admin)",
+    editAdminBtn: "Sửa Tác Giả",
+    copyAdminLineBtn: "Chép Dòng",
     statSizeLbl: "Kích thước",
     statTanksLbl: "Xe tăng",
     statCratesLbl: "Hộp",
@@ -349,12 +344,6 @@ const I18N = {
     dupAllSkipped: (n) => `Tất cả ${n} map này đã có trong thư viện.`,
     viewExisting: "Xem Map Cũ",
     sharePackTitle: (n) => `Bộ Map (${n})`,
-    shareBannerOne: "Map đã đăng! Sao chép nội dung bên dưới và dán vào topic diễn đàn TankTrouble.",
-    shareBannerMany: (n) => `Đã đăng ${n} map! Sao chép bài viết bên dưới để dán vào diễn đàn.`,
-    forumPostLabel: "Bài đăng diễn đàn (Sẵn sàng dán)",
-    copyThreadBtn: "Chép Bài Diễn Đàn",
-    copyLinkOnlyBtn: "Chỉ Chép Link",
-    openThreadBtn: "Chép & Mở Topic ↗",
     reportTitle: "Báo Cáo Map",
     reportingPrefix: "Báo cáo:",
     reasonLabel: "Lý do",
@@ -365,8 +354,8 @@ const I18N = {
     adminPassLbl: "Mật khẩu",
     signInBtn: "Đăng nhập",
     toastCopiedCode: (n) => `Đã chép mã "${n}"!`,
-    toastCopiedPost: "Đã chép bài đăng diễn đàn!",
-    toastCopiedLink: "Đã chép link map!",
+    toastCopiedAdminLine: "Đã chép Tên | Tác giả | Link!",
+    toastCopiedLink: "Đã chép link rút gọn!",
     toastCopiedPack: "Đã chép link bộ map!",
     toastPngDone: (n) => `Đã tải ${n}.png`,
     toastJsonDone: (n) => `Đã tải ${n}.json`,
@@ -420,6 +409,8 @@ const I18N = {
     jsonBtn: ".JSON",
     byAuthor: (a) => `от ${a}`,
     deleteAdmin: "Удалить карту (Админ)",
+    editAdminBtn: "Изм. автора",
+    copyAdminLineBtn: "Копир. строку",
     statSizeLbl: "Размер",
     statTanksLbl: "Танки",
     statCratesLbl: "Ящики",
@@ -464,12 +455,6 @@ const I18N = {
     dupAllSkipped: (n) => `Все ${n} карт(ы) уже есть в галерее.`,
     viewExisting: "Открыть карту",
     sharePackTitle: (n) => `Набор карт (${n})`,
-    shareBannerOne: "Карта опубликована! Скопируйте пост ниже и вставьте в тему на форуме TankTrouble.",
-    shareBannerMany: (n) => `Опубликовано ${n} карт! Скопируйте пост ниже для форума.`,
-    forumPostLabel: "Пост для форума (готов к вставке)",
-    copyThreadBtn: "Копировать пост",
-    copyLinkOnlyBtn: "Только ссылку",
-    openThreadBtn: "Скопировать и открыть тему ↗",
     reportTitle: "Пожаловаться на карту",
     reportingPrefix: "Карта:",
     reasonLabel: "Причина",
@@ -480,8 +465,8 @@ const I18N = {
     adminPassLbl: "Пароль",
     signInBtn: "Войти",
     toastCopiedCode: (n) => `Код «${n}» скопирован!`,
-    toastCopiedPost: "Пост для форума скопирован!",
-    toastCopiedLink: "Ссылка на карту скопирована!",
+    toastCopiedAdminLine: "Скопирована строка с ссылкой!",
+    toastCopiedLink: "Короткая ссылка скопирована!",
     toastCopiedPack: "Ссылка на набор скопирована!",
     toastPngDone: (n) => `Скачан ${n}.png`,
     toastJsonDone: (n) => `Скачан ${n}.json`,
@@ -517,6 +502,11 @@ function t(key, ...args) {
   return typeof val === "function" ? val(...args) : val;
 }
 
+function setElText(id, text) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = text;
+}
+
 let allMazes = [];
 let allReports = [];
 let existingHashMap = new Map();
@@ -533,7 +523,7 @@ let detailState = null;
 let isPublishing = false;
 let statValues = { mazes: 0, likes: 0, copies: 0 };
 
-// === STYLED CONFIRM DIALOG (AUTO-INJECTED CSS, DARK & LIGHT SUPPORT) ===
+// === STYLED CONFIRM & ADMIN EDIT DIALOGS ===
 function ensureConfirmDialogStyles() {
   if (document.getElementById("cm-confirm-styles")) return;
   const st = document.createElement("style");
@@ -542,48 +532,59 @@ function ensureConfirmDialogStyles() {
     .cm-confirm-backdrop {
       position: fixed; inset: 0; z-index: 10050;
       background: rgba(8, 12, 20, 0.72);
-      backdrop-filter: blur(4px);
+      backdrop-filter: blur(5px);
       display: flex; align-items: center; justify-content: center;
       padding: 16px;
       animation: cmFadeIn 0.14s ease;
     }
     .cm-confirm-box {
-      width: min(410px, 100%);
-      background: #1b2230;
-      border: 2px solid #354158;
-      border-radius: 13px;
+      width: min(420px, 100%);
+      background: var(--surface, #1b2230);
+      border: 2px solid var(--surface-border, #354158);
+      border-radius: 14px;
       overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
-      color: #edf1f7;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.56);
+      color: var(--text, #edf1f7);
       font-family: inherit;
-    }
-    html[data-theme="light"] .cm-confirm-box {
-      background: #ffffff;
-      border-color: #c5cedb;
-      color: #1d242e;
     }
     .cm-confirm-head {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 13px 16px;
-      background: #232c3d;
-      border-bottom: 1px solid #354158;
+      padding: 12px 16px;
+      background: var(--header-bg, #232c3d);
+      border-bottom: 1.5px solid var(--surface-border, #354158);
       font-weight: 800; font-size: 15px;
-    }
-    html[data-theme="light"] .cm-confirm-head {
-      background: #f2f5f9;
-      border-bottom-color: #d6dde8;
     }
     .cm-confirm-close {
       background: transparent; border: none; color: inherit;
-      font-size: 18px; line-height: 1; cursor: pointer; opacity: 0.7;
-      padding: 2px 6px; border-radius: 6px;
+      font-size: 18px; line-height: 1; cursor: pointer; opacity: 0.75;
+      padding: 2px 7px; border-radius: 6px;
     }
     .cm-confirm-close:hover { opacity: 1; background: rgba(128,128,128,0.18); }
     .cm-confirm-body {
       padding: 16px; font-size: 13.5px; line-height: 1.55;
-      color: #c7d0df;
+      color: var(--muted, #c7d0df);
+      display: flex; flex-direction: column; gap: 11px;
     }
-    html[data-theme="light"] .cm-confirm-body { color: #4a5565; }
+    .cm-confirm-field {
+      display: flex; flex-direction: column; gap: 5px;
+      font-size: 12.5px; font-weight: 700; color: var(--muted, #9aa7ba);
+    }
+    .cm-confirm-input {
+      width: 100%;
+      background: var(--input-bg, #141821);
+      color: var(--text, #eef2f7);
+      border: 2px solid var(--input-border, #394356);
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+    }
+    .cm-confirm-input:focus {
+      outline: none;
+      border-color: #3a96ec;
+      box-shadow: 0 0 0 3px rgba(58, 150, 236, 0.22);
+    }
     .cm-confirm-actions {
       display: flex; justify-content: flex-end; gap: 8px;
       padding: 0 16px 16px;
@@ -596,10 +597,9 @@ function ensureConfirmDialogStyles() {
     .cm-confirm-btn:hover { filter: brightness(1.08); }
     .cm-confirm-btn:active { transform: translateY(1px); }
     .cm-confirm-cancel {
-      background: #2c3547; border-color: #424f68; color: #e5ebf5;
-    }
-    html[data-theme="light"] .cm-confirm-cancel {
-      background: #eef1f6; border-color: #c5cedb; color: #2b323b;
+      background: var(--btn-grey-bg, #2c3547);
+      border-color: var(--btn-grey-border, #424f68);
+      color: var(--btn-grey-text, #e5ebf5);
     }
     .cm-confirm-danger {
       background: linear-gradient(180deg, #f45151 0%, #d32f2f 100%);
@@ -611,6 +611,10 @@ function ensureConfirmDialogStyles() {
       border-color: #155aa1; color: #ffffff;
       box-shadow: 0 2px 0 #11477f;
     }
+    .cm-admin-row {
+      display: flex; gap: 6px; margin-bottom: 6px;
+    }
+    .cm-admin-row .tt-btn { flex: 1; }
     @keyframes cmFadeIn { from { opacity: 0; } to { opacity: 1; } }
   `;
   document.head.appendChild(st);
@@ -685,10 +689,119 @@ function showConfirmDialog({ title, message, confirmText = "Confirm", cancelText
   });
 }
 
+function showAdminEditDialog(maze) {
+  ensureConfirmDialogStyles();
+  return new Promise((resolve) => {
+    const backdrop = document.createElement("div");
+    backdrop.className = "cm-confirm-backdrop";
+
+    const box = document.createElement("form");
+    box.className = "cm-confirm-box";
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
+
+    const head = document.createElement("div");
+    head.className = "cm-confirm-head";
+    const titleSpan = document.createElement("span");
+    titleSpan.textContent = "Edit Maze Info (Admin)";
+    const closeX = document.createElement("button");
+    closeX.type = "button";
+    closeX.className = "cm-confirm-close";
+    closeX.textContent = "×";
+    head.append(titleSpan, closeX);
+
+    const body = document.createElement("div");
+    body.className = "cm-confirm-body";
+
+    const authorField = document.createElement("label");
+    authorField.className = "cm-confirm-field";
+    authorField.textContent = "Author Username (IGN)";
+    const authorInp = document.createElement("input");
+    authorInp.type = "text";
+    authorInp.className = "cm-confirm-input";
+    authorInp.maxLength = 25;
+    authorInp.required = true;
+    authorInp.value = maze.author_name || "";
+    authorField.appendChild(authorInp);
+
+    const nameField = document.createElement("label");
+    nameField.className = "cm-confirm-field";
+    nameField.textContent = "Map Name";
+    const nameInp = document.createElement("input");
+    nameInp.type = "text";
+    nameInp.className = "cm-confirm-input";
+    nameInp.maxLength = 40;
+    nameInp.required = true;
+    nameInp.value = maze.map_name || "";
+    nameField.appendChild(nameInp);
+
+    body.append(authorField, nameField);
+
+    const actions = document.createElement("div");
+    actions.className = "cm-confirm-actions";
+
+    const cancelBtn = document.createElement("button");
+    cancelBtn.type = "button";
+    cancelBtn.className = "cm-confirm-btn cm-confirm-cancel";
+    cancelBtn.textContent = "Cancel";
+
+    const saveBtn = document.createElement("button");
+    saveBtn.type = "submit";
+    saveBtn.className = "cm-confirm-btn cm-confirm-primary";
+    saveBtn.textContent = "Save Changes";
+
+    actions.append(cancelBtn, saveBtn);
+    box.append(head, body, actions);
+    backdrop.appendChild(box);
+
+    let settled = false;
+    const done = (val) => {
+      if (settled) return;
+      settled = true;
+      document.removeEventListener("keydown", onKey, true);
+      backdrop.remove();
+      resolve(val);
+    };
+    const onKey = (e) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        done(null);
+      }
+    };
+
+    closeX.addEventListener("click", () => done(null));
+    cancelBtn.addEventListener("click", () => done(null));
+    backdrop.addEventListener("click", (e) => { if (e.target === backdrop) done(null); });
+    box.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const author_name = authorInp.value.trim().slice(0, 25);
+      const map_name = nameInp.value.trim().slice(0, 40);
+      if (!author_name || !map_name) return;
+      done({ author_name, map_name });
+    });
+
+    document.addEventListener("keydown", onKey, true);
+    document.body.appendChild(backdrop);
+    authorInp.focus();
+    authorInp.select();
+  });
+}
+
 // === THEME & LANGUAGE CONTROLS ===
 const themeToggleBtn = document.getElementById("themeToggleBtn");
 const langBtn = document.getElementById("langBtn");
 const langMenu = document.getElementById("langMenu");
+
+function applyHeaderStatsVisibility() {
+  const likesEl = document.getElementById("statLikes");
+  const copiesEl = document.getElementById("statCopies");
+  if (likesEl) likesEl.classList.toggle("hidden", !SHOW_HEADER_ENGAGEMENT);
+  if (copiesEl) copiesEl.classList.toggle("hidden", !SHOW_HEADER_ENGAGEMENT);
+  document.querySelectorAll(".brand-sub .dot").forEach((dot) => {
+    dot.classList.toggle("hidden", !SHOW_HEADER_ENGAGEMENT);
+  });
+}
 
 function applyTheme(theme) {
   const mode = theme === "light" ? "light" : "dark";
@@ -752,32 +865,30 @@ document.addEventListener("click", () => {
 
 function applyI18n() {
   document.documentElement.lang = currentLang;
-  document.getElementById("navTitle").textContent = t("siteTitle");
-  document.getElementById("forumNavBtn").textContent = t("forumNav");
-  document.getElementById("getExtBtn").textContent = t("getExtension");
-  document.getElementById("openSubmitBtn").textContent = t("submitMazeBtn");
-  document.getElementById("backToGalleryBtn").textContent = t("backToGallery");
-  document.getElementById("detailThreadLink").textContent = t("goToThread");
-  document.getElementById("detailForumPostLabel").textContent = t("forumPostLabel");
-  document.getElementById("copyAndOpenThreadBtn").textContent = t("openThreadBtn");
-  document.getElementById("copyThreadPostBtn").textContent = t("copyThreadBtn");
-  document.getElementById("copyDirectLinkBtn").textContent = t("copyLinkOnlyBtn");
-  document.getElementById("detailCopyCodeBtn").textContent = t("copyFullCode");
-  document.getElementById("detailPngBtn").textContent = t("pngBtn");
-  document.getElementById("detailJsonBtn").textContent = t("jsonBtn");
-  document.getElementById("detailAdminDelBtn").textContent = t("deleteAdmin");
-  document.getElementById("latestHeading").textContent = t("latestHeading");
-  document.getElementById("viewAllLatestBtn").textContent = t("viewAllBtn");
-  document.getElementById("galleryHeading").textContent = t("galleryHeading");
-  document.getElementById("searchInput").placeholder = t("searchPlaceholder");
-  document.getElementById("clearAuthorFilterBtn").textContent = t("clearBtn");
-  document.getElementById("reportsHeading").textContent = t("reportsHeading");
-  document.getElementById("refreshReportsBtn").textContent = t("refreshBtn");
-  document.getElementById("adminLogoutBtn").textContent = t("logoutBtn");
-  document.getElementById("footerBrand").textContent = t("footerBrand");
-  document.getElementById("footerThreadLink").textContent = t("forumNav");
-  document.getElementById("footerExtLink").textContent = t("footerExt");
-  document.getElementById("adminEntryBtn").textContent = adminSession ? t("adminActive") : t("adminLogin");
+  setElText("navTitle", t("siteTitle"));
+  setElText("forumNavBtn", t("forumNav"));
+  setElText("getExtBtn", t("getExtension"));
+  setElText("openSubmitBtn", t("submitMazeBtn"));
+  setElText("backToGalleryBtn", t("backToGallery"));
+  setElText("detailThreadLink", t("goToThread"));
+  setElText("detailCopyCodeBtn", t("copyFullCode"));
+  setElText("detailPngBtn", t("pngBtn"));
+  setElText("detailJsonBtn", t("jsonBtn"));
+  setElText("detailAdminDelBtn", t("deleteAdmin"));
+  setElText("latestHeading", t("latestHeading"));
+  setElText("viewAllLatestBtn", t("viewAllBtn"));
+  setElText("galleryHeading", t("galleryHeading"));
+  setElText("clearAuthorFilterBtn", t("clearBtn"));
+  setElText("reportsHeading", t("reportsHeading"));
+  setElText("refreshReportsBtn", t("refreshBtn"));
+  setElText("adminLogoutBtn", t("logoutBtn"));
+  setElText("footerBrand", t("footerBrand"));
+  setElText("footerThreadLink", t("forumNav"));
+  setElText("footerExtLink", t("footerExt"));
+  setElText("adminEntryBtn", adminSession ? t("adminActive") : t("adminLogin"));
+
+  const searchInp = document.getElementById("searchInput");
+  if (searchInp) searchInp.placeholder = t("searchPlaceholder");
 
   const sortLabels = { trending: t("sortTrending"), likes: t("sortLikes"), newest: t("sortNewest") };
   document.querySelectorAll("#sortToggle .sort-btn").forEach((b) => {
@@ -789,32 +900,34 @@ function applyI18n() {
     else if (b.dataset.cat === "Art / Fun") b.textContent = t("catArt");
   });
 
-  document.getElementById("modalTitle").textContent = t("submitTitle");
-  document.getElementById("dropzoneTitle").textContent = t("dropTitle");
-  document.getElementById("dropzoneSub").textContent = t("dropSub");
-  document.getElementById("chooseFilesBtn").textContent = t("chooseFiles");
-  document.getElementById("codeLabelText").textContent = t("pasteLabel");
-  document.getElementById("codeInput").placeholder = t("pastePlaceholder");
-  document.getElementById("clearBatchBtn").textContent = t("clearAll");
-  document.getElementById("viewDupBtn").textContent = t("viewExisting");
-  document.getElementById("mapNameLabel").textContent = t("mapNameLabel");
-  document.getElementById("authorLabel").textContent = t("authorLabel");
-  document.getElementById("categoryLabel").textContent = t("categoryLabel");
-  document.getElementById("bulkAuthorLabel").textContent = t("bulkAuthorLabel");
-  document.getElementById("reportTitle").textContent = t("reportTitle");
-  document.getElementById("reportingPrefix").textContent = t("reportingPrefix");
-  document.getElementById("reasonLabel").textContent = t("reasonLabel");
-  document.getElementById("reportNoteLabel").textContent = t("reportNoteLabel");
-  document.getElementById("reportSubmitBtn").textContent = t("reportSubmit");
-  document.getElementById("adminTitle").textContent = t("adminTitle");
-  document.getElementById("adminEmailLbl").textContent = t("adminEmailLbl");
-  document.getElementById("adminPassLbl").textContent = t("adminPassLbl");
-  document.getElementById("adminSubmitBtn").textContent = t("signInBtn");
+  setElText("modalTitle", t("submitTitle"));
+  setElText("dropzoneTitle", t("dropTitle"));
+  setElText("dropzoneSub", t("dropSub"));
+  setElText("chooseFilesBtn", t("chooseFiles"));
+  setElText("codeLabelText", t("pasteLabel"));
+  const codeInp = document.getElementById("codeInput");
+  if (codeInp) codeInp.placeholder = t("pastePlaceholder");
+  setElText("clearBatchBtn", t("clearAll"));
+  setElText("viewDupBtn", t("viewExisting"));
+  setElText("mapNameLabel", t("mapNameLabel"));
+  setElText("authorLabel", t("authorLabel"));
+  setElText("categoryLabel", t("categoryLabel"));
+  setElText("bulkAuthorLabel", t("bulkAuthorLabel"));
+  setElText("reportTitle", t("reportTitle"));
+  setElText("reportingPrefix", t("reportingPrefix"));
+  setElText("reasonLabel", t("reasonLabel"));
+  setElText("reportNoteLabel", t("reportNoteLabel"));
+  setElText("reportSubmitBtn", t("reportSubmit"));
+  setElText("adminTitle", t("adminTitle"));
+  setElText("adminEmailLbl", t("adminEmailLbl"));
+  setElText("adminPassLbl", t("adminPassLbl"));
+  setElText("adminSubmitBtn", t("signInBtn"));
 
   applyTheme(document.documentElement.dataset.theme || "dark");
+  applyHeaderStatsVisibility();
   renderLangMenu();
   updateHeaderStats(true);
-  if (!isPublishing) {
+  if (!isPublishing && submitBtn) {
     submitBtn.textContent = pendingEntries.length > 1 ? t("publishMany", pendingEntries.length) : t("publishOne");
   }
 }
@@ -998,7 +1111,7 @@ function parseBulkMazeInput(rawText, fallbackName = "Untitled") {
   return { items, skipped };
 }
 
-// === EXACT TANKTROUBLE CANVAS RENDERER (CRISP VECTOR TANKS, CRATES & ANIMATION) ===
+// === EXACT TANKTROUBLE CANVAS RENDERER (360° SPINNING TANKS & CRISP '?' CRATES) ===
 function mapChannels(colourId, fn) {
   const base = TT_COLOURS[(colourId || 1) - 1] ?? TT_COLOURS[0];
   const r = Math.min(255, Math.max(0, Math.round(fn((base >> 16) & 255))));
@@ -1039,7 +1152,6 @@ function drawSpawn(ctx, type, x, y, t = 0) {
   const blueInner = "#2855b8";
 
   if (type === "tank") {
-    // Original TT jaisa continuous 360° spin (har tank ka apna starting angle)
     const startAngle = (x * 1.7 + y * 2.3) % (Math.PI * 2);
     const angle = t > 0 ? startAngle + t * 1.15 : startAngle;
     ctx.rotate(angle);
@@ -1049,27 +1161,23 @@ function drawSpawn(ctx, type, x, y, t = 0) {
     ctx.lineWidth = 0.035;
     ctx.lineJoin = "round";
 
-    // Sleek rectangular hull (TT proportions)
     ctx.beginPath();
     ctx.roundRect(-0.19, -0.22, 0.38, 0.44, 0.04);
     ctx.fill();
     ctx.stroke();
 
-    // Long thin barrel
     ctx.fillStyle = blueFill;
     ctx.beginPath();
     ctx.roundRect(-0.045, -0.37, 0.09, 0.28, 0.02);
     ctx.fill();
     ctx.stroke();
 
-    // Center turret ring
     ctx.beginPath();
     ctx.arc(0, 0.01, 0.115, 0, Math.PI * 2);
     ctx.fillStyle = blueInner;
     ctx.fill();
     ctx.stroke();
   } else {
-    // Crisp tilted TT '?' crate (halka gentle wobble)
     const tilt = Math.PI / 4 + (t > 0 ? Math.sin(t * 2.4 + x + y) * 0.12 : 0);
     ctx.rotate(tilt);
 
@@ -1083,12 +1191,10 @@ function drawSpawn(ctx, type, x, y, t = 0) {
     ctx.fill();
     ctx.stroke();
 
-    // Thin inner frame
     ctx.strokeStyle = "rgba(255, 255, 255, 0.5)";
     ctx.lineWidth = 0.02;
     ctx.strokeRect(-0.125, -0.125, 0.25, 0.25);
 
-    // Sharp '?'
     ctx.fillStyle = "#ffffff";
     ctx.font = '800 0.24px "Arial Rounded MT Bold", Arial, sans-serif';
     ctx.textAlign = "center";
@@ -1098,8 +1204,6 @@ function drawSpawn(ctx, type, x, y, t = 0) {
 
   ctx.restore();
 }
-
-
 
 function renderMaze(canvas, mazeObj, t = 0) {
   const data = mazeObj?.data || mazeObj;
@@ -1392,6 +1496,7 @@ function celebrateBurst() {
 }
 
 function animateNumber(el, from, to, suffixFn, instant = false) {
+  if (!el) return;
   if (instant || from === to) {
     el.textContent = suffixFn(to);
     return;
@@ -1407,7 +1512,7 @@ function animateNumber(el, from, to, suffixFn, instant = false) {
   requestAnimationFrame(step);
 }
 
-// === STORAGE, LINKS & COUNTERS ===
+// === STORAGE, SHORT LINKS & COUNTERS ===
 function getIdSet(key) {
   try { return new Set(JSON.parse(localStorage.getItem(key) || "[]")); } catch { return new Set(); }
 }
@@ -1443,40 +1548,44 @@ function getBaseSiteUrl() {
   return url;
 }
 
+function getShortMazeId(mazeId) {
+  return String(mazeId || "").replace(/-/g, "").slice(0, 8);
+}
+
+function findMazeByParam(param) {
+  const clean = (param || "").trim().toLowerCase();
+  if (!clean) return null;
+  const compact = clean.replace(/-/g, "");
+  return (
+    allMazes.find((m) => String(m.id).toLowerCase() === clean) ||
+    allMazes.find((m) => String(m.id).replace(/-/g, "").toLowerCase().startsWith(compact)) ||
+    null
+  );
+}
+
 function getMazeDirectLink(mazeId) {
   const url = getBaseSiteUrl();
-  url.searchParams.set("maze", mazeId);
+  url.searchParams.set("m", getShortMazeId(mazeId));
   return url.toString();
 }
 
 function getPackDirectLink(mazeIds) {
   const url = getBaseSiteUrl();
-  url.searchParams.set("pack", mazeIds.join(","));
+  url.searchParams.set("p", mazeIds.map(getShortMazeId).join(","));
   return url.toString();
+}
+
+function buildAdminShareLine(maze) {
+  const name = maze.map_name || "Untitled";
+  const author = maze.author_name || "Unknown";
+  const link = getMazeDirectLink(maze.id);
+  return `${name} By ${author} | Link : ${link}`;
 }
 
 function getMazeMetaInfo(parsedObj) {
   const data = parsedObj?.data || parsedObj;
   if (!data?.tiles) return "";
   return `${data.tiles.length}×${data.tiles[0].length} • ${data.tankSpawns?.length || 0}T • ${data.crateSpawns?.length || 0}C`;
-}
-
-function buildSingleForumText(maze) {
-  const link = getMazeDirectLink(maze.id);
-  return [
-    `Map Name: ${maze.map_name}`,
-    `Author: ${maze.author_name}`,
-    `Type: ${maze.category}`,
-    `Link: ${link}`,
-  ].join("\n");
-}
-
-function buildPackForumText(mazes) {
-  const lines = [];
-  mazes.forEach((m, i) => {
-    lines.push(`${i + 1}. Map Name: ${m.map_name} | Author: ${m.author_name} | Type: ${m.category} | Link: ${getMazeDirectLink(m.id)}`);
-  });
-  return lines.join("\n");
 }
 
 function formatTimeAgo(dateStr) {
@@ -1513,8 +1622,10 @@ function updateHeaderStats(instant = false) {
   const nextLikes = allMazes.reduce((sum, m) => sum + (m.likes || 0), 0);
   const nextCopies = allMazes.reduce((sum, m) => sum + (m.copies || 0), 0);
   animateNumber(document.getElementById("statMazes"), statValues.mazes, nextMazes, (n) => t("statMazes", n), instant);
-  animateNumber(document.getElementById("statLikes"), statValues.likes, nextLikes, (n) => t("statLikes", n), instant);
-  animateNumber(document.getElementById("statCopies"), statValues.copies, nextCopies, (n) => t("statCopies", n), instant);
+  if (SHOW_HEADER_ENGAGEMENT) {
+    animateNumber(document.getElementById("statLikes"), statValues.likes, nextLikes, (n) => t("statLikes", n), instant);
+    animateNumber(document.getElementById("statCopies"), statValues.copies, nextCopies, (n) => t("statCopies", n), instant);
+  }
   statValues = { mazes: nextMazes, likes: nextLikes, copies: nextCopies };
 }
 
@@ -1624,8 +1735,6 @@ const latestSectionEl = document.getElementById("latestSection");
 const gallerySectionEl = document.getElementById("gallerySection");
 const detailCopyLinkBtn = document.getElementById("detailCopyLinkBtn");
 const detailPublishBox = document.getElementById("detailPublishBox");
-const detailPublishBanner = document.getElementById("detailPublishBanner");
-const detailThreadText = document.getElementById("detailThreadText");
 const detailSingleWrap = document.getElementById("detailSingleWrap");
 const detailCanvas = document.getElementById("detailCanvas");
 const detailTitle = document.getElementById("detailTitle");
@@ -1643,6 +1752,37 @@ const detailPackTitle = document.getElementById("detailPackTitle");
 const detailPackMeta = document.getElementById("detailPackMeta");
 const detailPackGrid = document.getElementById("detailPackGrid");
 
+// Dynamically add Admin "Edit Author" & "Copy Line" row on detail page (no HTML edits needed)
+let detailAdminToolsRow = null;
+let detailAdminEditBtn = null;
+let detailAdminCopyLineBtn = null;
+
+function ensureDetailAdminTools() {
+  if (detailAdminToolsRow || !detailAdminDelBtn || !detailAdminDelBtn.parentElement) return;
+  ensureConfirmDialogStyles();
+  detailAdminToolsRow = document.createElement("div");
+  detailAdminToolsRow.className = "cm-admin-row hidden";
+
+  detailAdminEditBtn = document.createElement("button");
+  detailAdminEditBtn.type = "button";
+  detailAdminEditBtn.className = "tt-btn tt-btn-amber tt-btn-sm";
+  detailAdminEditBtn.addEventListener("click", () => {
+    const m = detailState?.mazes?.[0];
+    if (m) editMazeAsAdmin(m);
+  });
+
+  detailAdminCopyLineBtn = document.createElement("button");
+  detailAdminCopyLineBtn.type = "button";
+  detailAdminCopyLineBtn.className = "tt-btn tt-btn-grey tt-btn-sm";
+  detailAdminCopyLineBtn.addEventListener("click", () => {
+    const m = detailState?.mazes?.[0];
+    if (m) copyText(buildAdminShareLine(m), t("toastCopiedAdminLine"));
+  });
+
+  detailAdminToolsRow.append(detailAdminEditBtn, detailAdminCopyLineBtn);
+  detailAdminDelBtn.parentElement.insertBefore(detailAdminToolsRow, detailAdminDelBtn);
+}
+
 function openMazePage(mazes, { justPublished = false, pushHistory = true } = {}) {
   const list = Array.isArray(mazes) ? mazes.filter(Boolean) : [];
   if (!list.length) return;
@@ -1657,8 +1797,8 @@ function openMazePage(mazes, { justPublished = false, pushHistory = true } = {})
   if (pushHistory) {
     try {
       const targetUrl = list.length > 1
-        ? `?pack=${encodeURIComponent(list.map((m) => m.id).join(","))}`
-        : `?maze=${encodeURIComponent(list[0].id)}`;
+        ? `?p=${encodeURIComponent(list.map((m) => getShortMazeId(m.id)).join(","))}`
+        : `?m=${encodeURIComponent(getShortMazeId(list[0].id))}`;
       window.history.pushState({ detail: true }, "", targetUrl);
     } catch {}
   }
@@ -1703,10 +1843,11 @@ function makeStatBox(val, lbl, dataAttr = null) {
 
 function renderDetailPage() {
   if (!detailState || !detailState.mazes.length) return;
-  const { mazes, justPublished } = detailState;
+  const { mazes } = detailState;
   const isMulti = mazes.length > 1;
 
   detailCopyLinkBtn.textContent = isMulti ? t("copyPackLinkBtn") : t("copyLinkBtn");
+  if (detailPublishBox) detailPublishBox.classList.add("hidden");
 
   if (!isMulti) {
     const maze = mazes[0];
@@ -1758,16 +1899,14 @@ function renderDetailPage() {
     detailPngBtn.classList.toggle("hidden", !parsed);
     detailJsonBtn.classList.toggle("hidden", !parsed);
     detailFlagBtn.classList.toggle("reported", reported);
-    detailAdminDelBtn.classList.toggle("hidden", !adminSession);
 
-    if (justPublished) {
-      detailPublishBanner.textContent = t("shareBannerOne");
-      detailThreadText.rows = 4;
-      detailThreadText.value = buildSingleForumText(maze);
-      detailPublishBox.classList.remove("hidden");
-    } else {
-      detailPublishBox.classList.add("hidden");
+    ensureDetailAdminTools();
+    if (detailAdminToolsRow) {
+      detailAdminToolsRow.classList.toggle("hidden", !adminSession);
+      detailAdminEditBtn.textContent = t("editAdminBtn");
+      detailAdminCopyLineBtn.textContent = t("copyAdminLineBtn");
     }
+    detailAdminDelBtn.classList.toggle("hidden", !adminSession);
   } else {
     stopMazeAnimation(detailCanvas);
     document.title = `${t("sharePackTitle", mazes.length)} — ${t("siteTitle")}`;
@@ -1780,15 +1919,6 @@ function renderDetailPage() {
     mazes.forEach((m, idx) => {
       detailPackGrid.appendChild(buildMazeCard(m, { showTime: false, index: idx }));
     });
-
-    if (justPublished) {
-      detailPublishBanner.textContent = t("shareBannerMany", mazes.length);
-      detailThreadText.rows = Math.min(9, mazes.length + 4);
-      detailThreadText.value = buildPackForumText(mazes);
-      detailPublishBox.classList.remove("hidden");
-    } else {
-      detailPublishBox.classList.add("hidden");
-    }
   }
 }
 
@@ -1800,26 +1930,6 @@ document.getElementById("brandHomeBtn").addEventListener("click", () => {
 });
 
 detailCopyLinkBtn.addEventListener("click", () => {
-  if (!detailState) return;
-  const isMulti = detailState.mazes.length > 1;
-  const link = isMulti
-    ? getPackDirectLink(detailState.mazes.map((m) => m.id))
-    : getMazeDirectLink(detailState.mazes[0].id);
-  copyText(link, isMulti ? t("toastCopiedPack") : t("toastCopiedLink"));
-});
-
-document.getElementById("copyAndOpenThreadBtn").addEventListener("click", async () => {
-  if (!detailState) return;
-  await copyText(detailThreadText.value, t("toastCopiedPost"));
-  window.open(FORUM_THREAD_URL, "_blank", "noopener");
-});
-
-document.getElementById("copyThreadPostBtn").addEventListener("click", () => {
-  if (!detailState) return;
-  copyText(detailThreadText.value, t("toastCopiedPost"));
-});
-
-document.getElementById("copyDirectLinkBtn").addEventListener("click", () => {
   if (!detailState) return;
   const isMulti = detailState.mazes.length > 1;
   const link = isMulti
@@ -1866,33 +1976,83 @@ detailAdminDelBtn.addEventListener("click", async () => {
   if (deleted) closeMazePage({ pushHistory: true });
 });
 
-// Browser Back / Forward navigation support
-window.addEventListener("popstate", () => {
+// Browser Back / Forward navigation support (Short ?m= / ?p= + Legacy ?maze= / ?pack=)
+function openFromUrlParams() {
   const params = new URLSearchParams(window.location.search);
-  const packParam = params.get("pack");
-  const singleId = params.get("maze");
+  const packParam = params.get("p") || params.get("pack");
+  const singleId = params.get("m") || params.get("maze");
   activeAuthor = (params.get("author") || "").trim();
 
   if (packParam) {
     const ids = packParam.split(",").map((s) => s.trim()).filter(Boolean);
-    const byId = new Map(allMazes.map((m) => [String(m.id), m]));
-    const foundPack = ids.map((id) => byId.get(id)).filter(Boolean);
+    const foundPack = ids.map((id) => findMazeByParam(id)).filter(Boolean);
     if (foundPack.length) {
       openMazePage(foundPack, { justPublished: false, pushHistory: false });
-      return;
+      return "pack";
     }
-  } else if (singleId) {
-    const found = allMazes.find((m) => String(m.id) === singleId);
+    return "pack_missing";
+  }
+  if (singleId) {
+    const found = findMazeByParam(singleId);
     if (found) {
       openMazePage([found], { justPublished: false, pushHistory: false });
-      return;
+      return "single";
     }
+    return "single_missing";
   }
+  return "none";
+}
 
-  closeMazePage({ pushHistory: false });
+window.addEventListener("popstate", () => {
+  const status = openFromUrlParams();
+  if (status !== "pack" && status !== "single") {
+    closeMazePage({ pushHistory: false });
+  }
 });
 
 // === ADMIN ACTIONS ===
+async function editMazeAsAdmin(maze) {
+  if (!adminSession || !maze?.id) return false;
+  const res = await showAdminEditDialog(maze);
+  if (!res) return false;
+
+  const { author_name, map_name } = res;
+  if (author_name === maze.author_name && map_name === maze.map_name) return false;
+
+  const { data, error } = await db
+    .from("mazes")
+    .update({ author_name, map_name })
+    .eq("id", maze.id)
+    .select("id, author_name, map_name");
+
+  if (error) {
+    showToast("Update failed: " + error.message, true);
+    console.error(error);
+    return false;
+  }
+  if (!data || data.length === 0) {
+    showToast("Update blocked! Add Admin UPDATE RLS policy in Supabase.", true);
+    return false;
+  }
+
+  maze.author_name = author_name;
+  maze.map_name = map_name;
+  const inList = allMazes.find((m) => m.id === maze.id);
+  if (inList) {
+    inList.author_name = author_name;
+    inList.map_name = map_name;
+  }
+
+  showToast(`Updated "${map_name}" by ${author_name}`);
+  if (detailState) renderDetailPage();
+  else {
+    renderLatestSection();
+    renderGallery();
+  }
+  if (adminSession) renderReportsSection();
+  return true;
+}
+
 async function deleteMazeAsAdmin(maze) {
   if (!adminSession) return false;
   const ok = await showConfirmDialog({
@@ -2204,14 +2364,34 @@ function buildMazeCard(maze, { showTime = false, index = 0 } = {}) {
   body.append(titleRow, meta, mainActions, subActions);
 
   if (adminSession) {
+    ensureConfirmDialogStyles();
     const adminWrap = document.createElement("div");
     adminWrap.className = "admin-card-actions";
+
+    const adminRow = document.createElement("div");
+    adminRow.className = "cm-admin-row";
+
+    const editBtn = document.createElement("button");
+    editBtn.type = "button";
+    editBtn.className = "tt-btn tt-btn-amber tt-btn-xs";
+    editBtn.textContent = t("editAdminBtn");
+    editBtn.addEventListener("click", () => editMazeAsAdmin(maze));
+
+    const copyLineBtn = document.createElement("button");
+    copyLineBtn.type = "button";
+    copyLineBtn.className = "tt-btn tt-btn-grey tt-btn-xs";
+    copyLineBtn.textContent = t("copyAdminLineBtn");
+    copyLineBtn.addEventListener("click", () => copyText(buildAdminShareLine(maze), t("toastCopiedAdminLine")));
+
+    adminRow.append(editBtn, copyLineBtn);
+
     const delBtn = document.createElement("button");
     delBtn.type = "button";
     delBtn.className = "tt-btn tt-btn-red tt-btn-xs full-width";
     delBtn.textContent = t("deleteAdmin");
     delBtn.addEventListener("click", () => deleteMazeAsAdmin(maze));
-    adminWrap.appendChild(delBtn);
+
+    adminWrap.append(adminRow, delBtn);
     body.appendChild(adminWrap);
   }
 
@@ -2462,7 +2642,7 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAllMo
   m.addEventListener("click", (e) => { if (e.target === m) closeAllModals(); });
 });
 
-// === SUBMIT SINGLE / MULTI-MAP MODAL (CLEAN UNTIL USER INPUT) ===
+// === SUBMIT SINGLE / MULTI-MAP MODAL ===
 const dropzone = document.getElementById("dropzone");
 const bulkFileInput = document.getElementById("bulkFileInput");
 const codeInput = document.getElementById("codeInput");
@@ -2986,20 +3166,9 @@ async function init() {
   updateAdminUI();
   if (adminSession) await loadReports();
 
-  const singleId = params.get("maze");
-  const packParam = params.get("pack");
-
-  if (packParam) {
-    const ids = packParam.split(",").map((s) => s.trim()).filter(Boolean);
-    const byId = new Map(allMazes.map((m) => [String(m.id), m]));
-    const foundPack = ids.map((id) => byId.get(id)).filter(Boolean);
-    if (foundPack.length) openMazePage(foundPack, { justPublished: false, pushHistory: false });
-    else showToast("Maze pack not found or was removed.", true);
-  } else if (singleId) {
-    const found = allMazes.find((m) => String(m.id) === singleId);
-    if (found) openMazePage([found], { justPublished: false, pushHistory: false });
-    else showToast("Maze link not found or was removed.", true);
-  }
+  const urlResult = openFromUrlParams();
+  if (urlResult === "pack_missing") showToast("Maze pack not found or was removed.", true);
+  else if (urlResult === "single_missing") showToast("Maze link not found or was removed.", true);
 }
 
 init();
